@@ -1,10 +1,16 @@
 {
-	"code": "arrow-firearrow",
+	"code": "arrow",
 	"classByType": {
 		"*-lit": "firearrows.arrow-firearrow-entity",
-		"*-extinct": "EntityProjectile"
+		"*-extinct": "firearrows.arrow-break-on-block-collide"
 	},
 	"variantGroups": [
+		{
+			"code": "type",
+			"states": [
+				"firearrow"
+			]
+		},
 		{
 			"code": "material",
 			"states": [

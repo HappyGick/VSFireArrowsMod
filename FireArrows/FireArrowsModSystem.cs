@@ -22,6 +22,7 @@ public class FireArrowsModSystem : ModSystem
 
         api.RegisterItemClass(Mod.Info.ModID + ".arrow-firearrow", typeof(ItemFireArrow));
         api.RegisterEntity(Mod.Info.ModID + ".arrow-firearrow-entity", typeof(EntityFireArrow));
+        api.RegisterEntity(Mod.Info.ModID + ".arrow-break-on-block-collide", typeof(EntityBreakOnImpactWithBlocksArrow));
         api.RegisterCollectibleBehaviorClass(Mod.Info.ModID + ".cancrushfirewood", typeof(CollectibleBehaviorCanCrushFirewood));
 
         api.Logger.Debug("[FireArrows] Loaded base entities");

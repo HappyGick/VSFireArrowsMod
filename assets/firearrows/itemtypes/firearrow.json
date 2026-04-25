@@ -1,7 +1,13 @@
 {
-	"code": "arrow-firearrow",
+	"code": "arrow",
 	"class": "firearrows.arrow-firearrow",
 	"variantGroups": [
+		{
+			"code": "type",
+			"states": [
+				"firearrow"
+			]
+		},
 		{
 			"code": "material",
 			"states": [
@@ -154,26 +160,26 @@
 			"*-extinct": "firearrows:arrow-firearrow-{material}-extinct"
 		},
 		"damageByType": {
-			"*-crude-lit": -0.9,
-			"*-flint-lit": -0.75,
-			"*-copper-lit": -0.3,
-			"*-tinbronze-lit": 0.0,
-			"*-bismuthbronze-lit": 0.0,
-			"*-blackbronze-lit": 0.0,
-			"*-iron-lit": 0.3,
-			"*-meteoriciron-lit": 0.3,
-			"*-steel-lit": 1.0
+			"*-crude-*": -0.9,
+			"*-flint-*": -0.75,
+			"*-copper-*": -0.3,
+			"*-tinbronze-*": 0.0,
+			"*-bismuthbronze-*": 0.0,
+			"*-blackbronze-*": 0.0,
+			"*-iron-*": 0.3,
+			"*-meteoriciron-*": 0.3,
+			"*-steel-*": 1.0
 		},
 		"breakChanceOnImpactByType": {
-			"*-crude-lit": 0.4,
-			"*-flint-lit": 0.2,
-			"*-copper-lit": 0.12,
-			"*-tinbronze-lit": 0.1,
-			"*-bismuthbronze-lit": 0.1,
-			"*-blackbronze-lit": 0.1,
-			"*-iron-lit": 0.05,
-			"*-meteoriciron-lit": 0.05,
-			"*-steel-lit": 0.0
+			"*-crude-*": 0.4,
+			"*-flint-*": 0.2,
+			"*-copper-*": 0.12,
+			"*-tinbronze-*": 0.1,
+			"*-bismuthbronze-*": 0.1,
+			"*-blackbronze-*": 0.1,
+			"*-iron-*": 0.05,
+			"*-meteoriciron-*": 0.05,
+			"*-steel-*": 0.0
 		},
 		"particlePropertiesByType": {
 			"*-lit": [

@@ -2,10 +2,13 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
+using FireArrows.Extensions;
+using Vintagestory.API.Server;
+using Vintagestory.API.Client;
 
 namespace FireArrows.Entities;
 
-public class EntityFireArrow : EntityProjectile
+public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
 {
     private float accDt = 0;
 
@@ -45,35 +48,37 @@ public class EntityFireArrow : EntityProjectile
         {
             LightHsv = [];
             ParticleProperties = [];
+            if (Properties.Variant["material"] != "crude")
+            {
+                AssetLocation newCode = this.CodeWithVariantEntity("state", "extinct");
+                EntityProperties type = World.GetEntityType(newCode);
+                
+                Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
+                var entityarrow = newEntity as IProjectile;
 
-            AssetLocation newCode = Code.CopyWithPath("arrow-firearrow-extinct");
-            EntityProperties type = World.GetEntityType(newCode);
-            
-            Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
-            var entityarrow = newEntity as IProjectile;
+                var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "extinct");
+                var item = World.GetItem(assetLoc);
+                var stack = new ItemStack(item, ProjectileStack.StackSize);
 
-            var assetLoc = ProjectileStack.Collectible.CodeWithParts("extinct");
-            var item = World.GetItem(assetLoc);
-            var stack = new ItemStack(item, ProjectileStack.StackSize);
+                entityarrow.FiredBy = FiredBy;
+                entityarrow.Damage = Damage;
+                entityarrow.DamageTier = DamageTier;
+                entityarrow.ProjectileStack = stack;
+                entityarrow.DropOnImpactChance = DropOnImpactChance;
+                entityarrow.IgnoreInvFrames = IgnoreInvFrames;
+                entityarrow.WeaponStack = stack;
+                entityarrow.DamageStackOnImpact = DamageStackOnImpact;
+                entityarrow.Weight = Weight;
+                
+                newEntity.Pos.SetFrom(Pos);
+                newEntity.World = World;
+                entityarrow.PreInitialize();
 
-            entityarrow.FiredBy = FiredBy;
-            entityarrow.Damage = Damage;
-            entityarrow.DamageTier = DamageTier;
-            entityarrow.ProjectileStack = stack;
-            entityarrow.DropOnImpactChance = DropOnImpactChance;
-            entityarrow.IgnoreInvFrames = IgnoreInvFrames;
-            entityarrow.WeaponStack = stack;
-            entityarrow.DamageStackOnImpact = DamageStackOnImpact;
-            entityarrow.Weight = Weight;
-            
-            newEntity.Pos.SetFrom(Pos);
-            newEntity.World = World;
-            entityarrow.PreInitialize();
-
-            newEntity.Attributes = Attributes.Clone();
+                newEntity.Attributes = Attributes.Clone();
+                World.SpawnEntity(newEntity);
+            }
             
             Api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), Pos.X + 0.5, Pos.InternalY + 0.75, Pos.Z + 0.5, null, false, 16);
-            World.SpawnEntity(newEntity);
             Die();
         }
     }
