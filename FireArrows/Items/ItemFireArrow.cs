@@ -62,6 +62,8 @@ public class ItemFireArrow : ItemArrow, IIgnitable
 
     public override void OnHeldIdle(ItemSlot slot, EntityAgent byEntity)
     {
+        if (slot.Itemstack is not { }) return;
+
         if (api.World.Side == EnumAppSide.Server && byEntity.Swimming && !IsExtinct && ExtinctVariant != null)
         {
             api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), byEntity.Pos.X + 0.5, byEntity.Pos.InternalY + 0.75, byEntity.Pos.Z + 0.5, null, false, 16);
@@ -108,6 +110,12 @@ public class ItemFireArrow : ItemArrow, IIgnitable
     public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
     {
         base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+
+        var hasResinAttribute = inSlot.Itemstack.Attributes.GetBool("hasAppliedResin");
+        if (hasResinAttribute)
+        {
+            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-flint-resin"));
+        }
 
         dsc.AppendLine();
         if (isExtinct)
@@ -222,6 +230,8 @@ public class ItemFireArrow : ItemArrow, IIgnitable
                 var assetLoc = CodeWithParts("lit");
                 var item = byEntity.World.GetItem(assetLoc);
                 var stack = new ItemStack(item);
+                var attrs = slot.Itemstack.Attributes.Clone();
+                stack.Attributes = attrs;
 
                 if (slot.StackSize == 1)
                 {

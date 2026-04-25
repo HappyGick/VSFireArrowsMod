@@ -1,0 +1,36 @@
+{
+	"item-firearrowhead-flint": "Punta de flecha incendiaria de pedernal",
+	"item-firearrowhead-copper": "Punta de flecha incendiaria de cobre",
+	"item-firearrowhead-tinbronze": "Punta de flecha incendiaria de bronce al estaño",
+	"item-firearrowhead-bismuthbronze": "Punta de flecha incendiaria de bronce al bismuto",
+	"item-firearrowhead-blackbronze": "Punta de flecha incendiaria de bronce negro",
+	"item-firearrowhead-iron": "Punta de flecha incendiaria de hierro",
+	"item-firearrowhead-meteoriciron": "Punta de flecha incendiaria de hierro meteórico",
+	"item-firearrowhead-steel": "Punta de flecha incendiaria de acero",
+	
+	"item-arrow-firearrow-crude-lit": "Flecha incendiaria tosca",
+	"item-arrow-firearrow-flint-lit": "Flecha incendiaria de pedernal",
+	"item-arrow-firearrow-copper-lit": "Flecha incendiaria de cobre",
+	"item-arrow-firearrow-tinbronze-lit": "Flecha incendiaria de bronce al estaño",
+	"item-arrow-firearrow-bismuthbronze-lit": "Flecha incendiaria de bronce al bismuto",
+	"item-arrow-firearrow-blackbronze-lit": "Flecha incendiaria de bronce negro",
+	"item-arrow-firearrow-iron-lit": "Flecha incendiaria de hierro",
+	"item-arrow-firearrow-meteoriciron-lit": "Flecha incendiaria de hierro meteórico",
+	"item-arrow-firearrow-steel-lit": "Flecha incendiaria de acero",
+
+	"item-arrow-firearrow-crude-extinct": "Flecha incendiaria tosca (apagada)",
+	"item-arrow-firearrow-flint-extinct": "Flecha incendiaria de pedernal (apagada)",
+	"item-arrow-firearrow-copper-extinct": "Flecha incendiaria de cobre (apagada)",
+	"item-arrow-firearrow-tinbronze-extinct": "Flecha incendiaria de bronce al estaño (apagada)",
+	"item-arrow-firearrow-bismuthbronze-extinct": "Flecha incendiaria de bronce al bismuto (apagada)",
+	"item-arrow-firearrow-blackbronze-extinct": "Flecha incendiaria de bronce negro (apagada)",
+	"item-arrow-firearrow-iron-extinct": "Flecha incendiaria de hierro (apagada)",
+	"item-arrow-firearrow-meteoriciron-extinct": "Flecha incendiaria de hierro meteórico (apagada)",
+	"item-arrow-firearrow-steel-extinct": "Flecha incendiaria de acero (apagada)",
+
+	"item-crushedfirewood": "Leña machacada",
+
+	"item-firearrow-flavortext": "<font color=\"#99c9f9\"><i>Debido a su peso y falta de filo, puede no ser muy útil en combate. Sin embargo, su llama es muy brillante, así que sirve para traer luz a la oscuridad.</i></font>",
+	"item-firearrow-instructions": "Debe ser encendida para que provea luz. Sostén una antorcha en tu mano izquierda, la flecha en tu mano derecha, y luego mantén presionado el click derecho.<br>También se puede encender de la misma manera que las antorchas.",
+	"item-firearrow-hotbarhelp": "Encender"
+}

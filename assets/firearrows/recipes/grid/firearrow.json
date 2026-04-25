@@ -1,35 +1,50 @@
 [
 	{
-		"ingredientPattern": "GH_,_S_,_F_",
+		"ingredientPattern": "GHC,_S_",
 		"ingredients": {
             "G": { "type": "item", "code": "game:drygrass", "quantity": 2 },
 			"H": { "type": "item", "code": "game:arrowhead-flint" },
+			"S": { "type": "item", "code": "game:stick" },
+			"C": { "type": "item", "code": "game:cattailtops" }
+		},
+		"width": 3,
+		"height": 2,
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-crude-extinct", "quantity": 1  },
+		"requiresTrait": "game:bowyer"
+	},
+	{
+		"ingredientPattern": "GH_,_S_,_F_",
+		"ingredients": {
+            "G": { "type": "item", "code": "firearrows:crushedfirewood" },
+			"H": { "type": "item", "code": "firearrows:firearrowhead-flint" },
 			"S": { "type": "item", "code": "game:stick" },
 			"F": { "type": "item", "code": "game:feather" }
 		},
 		"width": 3,
 		"height": 3,
-		"output": { "type": "item", "code": "firearrows:arrow-firearrow-extinct", "quantity": 1  }
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-flint-extinct", "quantity": 1 }
 	},
 	{
-		"ingredientPattern": "G,A",
+		"ingredientPattern": "AR",
 		"ingredients": {
-			"G": { "type": "item", "code": "game:drygrass", "quantity": 2 },
-			"A": { "type": "item", "code": "game:arrow-flint" }
+            "A": { "type": "item", "code": "game:resin" },
+			"R": {
+				"type": "item",
+				"code": "firearrows:arrow-firearrow-flint-extinct"
+			}
 		},
-		"width": 1,
-		"height": 2,
-		"output": { "type": "item", "code": "firearrows:arrow-firearrow-extinct", "quantity": 1  }
-	},
-	{
-		"ingredientPattern": "G,C,F",
-		"ingredients": {
-			"G": { "type": "item", "code": "game:drygrass", "quantity": 2 },
-			"C": { "type": "item", "code": "game:arrow-crude" },
-			"F": { "type": "item", "code": "game:feather" }
-		},
-		"width": 1,
-		"height": 3,
-		"output": { "type": "item", "code": "firearrows:arrow-firearrow-extinct", "quantity": 1  }
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "item",
+			"code": "firearrows:arrow-firearrow-flint-extinct",
+			"quantity": 1,
+			"attributes": {
+				"hasAppliedResin": true,
+				"lightLevelBonus": 2,
+				"gravity": 1.25
+			}
+		}
 	}
 ]

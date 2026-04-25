@@ -1,7 +1,37 @@
 {
-	"item-arrow-firearrow-lit": "Fire arrow",
-	"item-arrow-firearrow-extinct": "Fire arrow (unlit)",
-	"item-firearrow-flavortext": "Because of its weight and lack of sharpness, it might not be very useful for combat. However, its fire is very bright, so it can bring light to the dark.",
+	"item-firearrowhead-flint": "Flint fire arrow head",
+	"item-firearrowhead-copper": "Copper fire arrow head",
+	"item-firearrowhead-tinbronze": "Tin bronze fire arrow head",
+	"item-firearrowhead-bismuthbronze": "Bismuth bronze fire arrow head",
+	"item-firearrowhead-blackbronze": "Black bronze fire arrow head",
+	"item-firearrowhead-iron": "Iron fire arrow head",
+	"item-firearrowhead-meteoriciron": "Meteoric iron fire arrow head",
+	"item-firearrowhead-steel": "Steel fire arrow head",
+	
+	"item-arrow-firearrow-crude-lit": "Crude fire arrow",
+	"item-arrow-firearrow-flint-lit": "Flint fire arrow",
+	"item-arrow-firearrow-copper-lit": "Copper fire arrow",
+	"item-arrow-firearrow-tinbronze-lit": "Tin bronze fire arrow",
+	"item-arrow-firearrow-bismuthbronze-lit": "Bismuth bronze fire arrow",
+	"item-arrow-firearrow-blackbronze-lit": "Black bronze fire arrow",
+	"item-arrow-firearrow-iron-lit": "Iron fire arrow",
+	"item-arrow-firearrow-meteoriciron-lit": "Meteoric iron fire arrow",
+	"item-arrow-firearrow-steel-lit": "Steel fire arrow",
+
+	"item-arrow-firearrow-crude-extinct": "Crude fire arrow (unlit)",
+	"item-arrow-firearrow-flint-extinct": "Flint fire arrow (unlit)",
+	"item-arrow-firearrow-copper-extinct": "Copper fire arrow (unlit)",
+	"item-arrow-firearrow-tinbronze-extinct": "Tin bronze fire arrow (unlit)",
+	"item-arrow-firearrow-bismuthbronze-extinct": "Bismuth bronze fire arrow (unlit)",
+	"item-arrow-firearrow-blackbronze-extinct": "Black bronze fire arrow (unlit)",
+	"item-arrow-firearrow-iron-extinct": "Iron fire arrow (unlit)",
+	"item-arrow-firearrow-meteoriciron-extinct": "Meteoric iron fire arrow (unlit)",
+	"item-arrow-firearrow-steel-extinct": "Steel fire arrow (unlit)",
+
+	"item-crushedfirewood": "Crushed firewood",
+
+	"item-firearrow-flavortext": "<font color=\"#99c9f9\"><i>Because of its weight and lack of sharpness, it might not be very useful for combat. However, its fire is very bright, so it can bring light to the dark.</i></font>",
 	"item-firearrow-instructions": "Must be lit to provide light. Hold a lit torch in your left hand, then hold the arrow in your right hand, then hold right click.<br>Can also be lit the same way torches can.",
+	"item-firearrow-flint-resin": "<font color=\"lightgreen\">Doused in resin.</font> +2 light level, +10% more affected by gravity",
 	"item-firearrow-hotbarhelp": "Ignite"
 }

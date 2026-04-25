@@ -9,14 +9,23 @@ public class EntityFireArrow : EntityProjectile
 {
     private float accDt = 0;
 
+    private byte lightLevelBonus = 0;
+
     AdvancedParticleProperties[] ParticleProperties = [];
 
     public override void Initialize(EntityProperties properties, ICoreAPI api, long InChunkIndex3d)
     {
         base.Initialize(properties, api, InChunkIndex3d);
 
-        LightHsv = properties.Attributes["lightHsv"].AsArray<byte>();
+        LoadArrowProperties();
+
+        byte[] hsv = properties.Attributes["lightHsv"].AsArray<byte>([0, 0, 0]);
+        if (hsv[2] > 0) hsv[2] += lightLevelBonus;
+        LightHsv = hsv;
         ParticleProperties = properties.Attributes["particleProperties"].AsArray<AdvancedParticleProperties>();
+        float additionalGravity = (float)ProjectileStack.Attributes.GetDouble("gravity", 1f);
+        var behaviorPassivePhysics = GetBehavior<EntityBehaviorPassivePhysics>();
+        behaviorPassivePhysics?.GravityPerSecond *= additionalGravity;
     }
 
     public override void OnGameTick(float dt)
@@ -57,7 +66,6 @@ public class EntityFireArrow : EntityProjectile
             entityarrow.DamageStackOnImpact = DamageStackOnImpact;
             entityarrow.Weight = Weight;
             
-            newEntity.ServerPos.SetFrom(ServerPos);
             newEntity.Pos.SetFrom(Pos);
             newEntity.World = World;
             entityarrow.PreInitialize();
@@ -68,6 +76,16 @@ public class EntityFireArrow : EntityProjectile
             World.SpawnEntity(newEntity);
             Die();
         }
+    }
+
+    private void LoadArrowProperties()
+    {
+        if (ProjectileStack is not { }) return;
+
+        // the heck. what do you mean integer attributes get cast into longs. why do we even have a GetInt() method then?
+        lightLevelBonus = (byte)ProjectileStack.Attributes.GetLong("lightLevelBonus");
+        // var initialBurnTime = ProjectileStack.Attributes.GetFloat("initialBurnTime");
+        // var burnTimeMultiplier = ProjectileStack.Attributes.GetFloat("burnTimeMultiplier");
     }
 
     private bool RenderParticles(Vec3d atPosition, IWorldAccessor world, float dt)

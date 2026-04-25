@@ -1,0 +1,36 @@
+{
+	"item-firearrowhead-flint": "Punta de flecha de fuego de pedernal",
+	"item-firearrowhead-copper": "Punta de flecha de fuego de cobre",
+	"item-firearrowhead-tinbronze": "Punta de flecha de fuego de bronce estañado",
+	"item-firearrowhead-bismuthbronze": "Punta de flecha de fuego de bronce de bismuto",
+	"item-firearrowhead-blackbronze": "Punta de flecha de fuego de bronce negro",
+	"item-firearrowhead-iron": "Punta de flecha de fuego de hierro",
+	"item-firearrowhead-meteoriciron": "Punta de flecha de fuego de hierro meteórico",
+	"item-firearrowhead-steel": "Punta de flecha de fuego de acero",
+	
+	"item-arrow-firearrow-crude-lit": "Flecha de fuego tosca",
+	"item-arrow-firearrow-flint-lit": "Flecha de fuego de pedernal",
+	"item-arrow-firearrow-copper-lit": "Flecha de fuego de cobre",
+	"item-arrow-firearrow-tinbronze-lit": "Flecha de fuego de bronce estañado",
+	"item-arrow-firearrow-bismuthbronze-lit": "Flecha de fuego de bronce de bismuto",
+	"item-arrow-firearrow-blackbronze-lit": "Flecha de fuego de bronce negro",
+	"item-arrow-firearrow-iron-lit": "Flecha de fuego de hierro",
+	"item-arrow-firearrow-meteoriciron-lit": "Flecha de fuego de hierro meteórico",
+	"item-arrow-firearrow-steel-lit": "Flecha de fuego de acero",
+
+	"item-arrow-firearrow-crude-extinct": "Flecha de fuego tosca (apagada)",
+	"item-arrow-firearrow-flint-extinct": "Flecha de fuego de pedernal (apagada)",
+	"item-arrow-firearrow-copper-extinct": "Flecha de fuego de cobre (apagada)",
+	"item-arrow-firearrow-tinbronze-extinct": "Flecha de fuego de bronce estañado (apagada)",
+	"item-arrow-firearrow-bismuthbronze-extinct": "Flecha de fuego de bronce de bismuto (apagada)",
+	"item-arrow-firearrow-blackbronze-extinct": "Flecha de fuego de bronce negro (apagada)",
+	"item-arrow-firearrow-iron-extinct": "Flecha de fuego de hierro (apagada)",
+	"item-arrow-firearrow-meteoriciron-extinct": "Flecha de fuego de hierro meteórico (apagada)",
+	"item-arrow-firearrow-steel-extinct": "Flecha de fuego de acero (apagada)",
+
+	"item-crushedfirewood": "Leña machacada",
+
+	"item-firearrow-flavortext": "<font color=\"#99c9f9\"><i>Debido a su peso y falta de filo, puede no ser muy útil en combate. Sin embargo, su llama es muy brillante, así que sirve para traer luz a la oscuridad.</i></font>",
+	"item-firearrow-instructions": "Debe ser encendida para que provea luz. Sostén una antorcha en tu mano izquierda, la flecha en tu mano derecha, y luego mantén presionado el click derecho.<br>También se puede encender de la misma manera que las antorchas.",
+	"item-firearrow-hotbarhelp": "Encender"
+}

@@ -6,6 +6,20 @@
 	},
 	"variantGroups": [
 		{
+			"code": "material",
+			"states": [
+				"crude",
+				"flint",
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
+		{
 			"code": "state",
 			"states": [
 				"lit",
@@ -20,8 +34,11 @@
 	"attributes": {
 		"isProjectile": true,
 		"lightHsvByType": {
-			"*-extinct": [0, 0, 0],
-			"*-lit": [4, 4, 14]
+			"*-crude-lit": [4, 4, 6],
+			"*-flint-lit": [4, 4, 8],
+			"*-steel-lit": [4, 4, 14],
+			"*-lit": [4, 4, 12],
+			"*-extinct": [0, 0, 0]
 		},
 		"particlePropertiesByType": {
 			"*-lit": [
@@ -129,7 +146,8 @@
 			{
 				"code": "despawn",
 				"minSecondsByType": {
-					"*-lit": 60,
+					"*-crude-lit": 10,
+					"*-flint-lit": 20,
 					"*-extinct": 300
 				}
 			},

@@ -3,6 +3,20 @@
 	"class": "firearrows.arrow-firearrow",
 	"variantGroups": [
 		{
+			"code": "material",
+			"states": [
+				"crude",
+				"flint",
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
+		{
 			"code": "state",
 			"states": [
 				"extinct",
@@ -41,7 +55,7 @@
 			"meltingDuration": 1,
 			"smeltedRatio": 1,
 			"smeltingType": "convert",
-			"smeltedStack": { "type": "item", "code": "arrow-firearrow-lit" },
+			"smeltedStack": { "type": "item", "code": "arrow-firearrow-{material}-lit" },
 			"requiresContainer": false
 		}
 	},
@@ -128,16 +142,39 @@
 		"*-extinct": []
 	},
 	"lightHsvByType": {
-		"*-lit": [4, 4, 14]
+		"*-crude-lit": [4, 4, 6],
+		"*-flint-lit": [4, 4, 8],
+		"*-steel-lit": [4, 4, 14],
+		"*-lit": [4, 4, 12]
 	},
 	"materialDensity": 600,
 	"attributes": {
         "arrowEntityCodeByType": {
-			"*-lit": "firearrows:arrow-firearrow-lit",
-			"*-extinct": "firearrows:arrow-firearrow-extinct"
+			"*-lit": "firearrows:arrow-firearrow-{material}-lit",
+			"*-extinct": "firearrows:arrow-firearrow-{material}-extinct"
 		},
-		"damage": -0.75,
-		"breakChanceOnImpact": 0.1,
+		"damageByType": {
+			"*-crude-lit": -0.9,
+			"*-flint-lit": -0.75,
+			"*-copper-lit": -0.3,
+			"*-tinbronze-lit": 0.0,
+			"*-bismuthbronze-lit": 0.0,
+			"*-blackbronze-lit": 0.0,
+			"*-iron-lit": 0.3,
+			"*-meteoriciron-lit": 0.3,
+			"*-steel-lit": 1.0
+		},
+		"breakChanceOnImpactByType": {
+			"*-crude-lit": 0.4,
+			"*-flint-lit": 0.2,
+			"*-copper-lit": 0.12,
+			"*-tinbronze-lit": 0.1,
+			"*-bismuthbronze-lit": 0.1,
+			"*-blackbronze-lit": 0.1,
+			"*-iron-lit": 0.05,
+			"*-meteoriciron-lit": 0.05,
+			"*-steel-lit": 0.0
+		},
 		"particlePropertiesByType": {
 			"*-lit": [
 				{
