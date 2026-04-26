@@ -150,14 +150,6 @@
 				"gravityFactor": 1.15
 			},
 			{
-				"code": "despawn",
-				"minSecondsByType": {
-					"*-crude-lit": 10,
-					"*-flint-lit": 20,
-					"*-extinct": 300
-				}
-			},
-			{
 				"code": "entitystatetags"
 			}
 		]

@@ -5,6 +5,8 @@ using Vintagestory.GameContent;
 using FireArrows.Extensions;
 using Vintagestory.API.Server;
 using Vintagestory.API.Client;
+using System.Linq;
+using Vintagestory.API.Datastructures;
 
 namespace FireArrows.Entities;
 
@@ -13,6 +15,7 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
     private float accDt = 0;
 
     private byte lightLevelBonus = 0;
+    private float additionalGravity = 1;
 
     AdvancedParticleProperties[] ParticleProperties = [];
 
@@ -20,13 +23,24 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
     {
         base.Initialize(properties, api, InChunkIndex3d);
 
+        if (api.Side == EnumAppSide.Server)
+        {
+            var behaviorDespawn = GetBehavior<EntityBehaviorDespawn>();
+            if (behaviorDespawn == null)
+            {
+                behaviorDespawn = new EntityBehaviorDespawn(this);
+                AddBehavior(behaviorDespawn);
+                var duration = ProjectileStack.ItemAttributes["firearrows"]["durationSeconds"].AsInt(300);
+                behaviorDespawn.Initialize(properties, JsonObject.FromJson($"{{\"minSeconds\": {duration} }}"));
+            }
+        }
+
         LoadArrowProperties();
 
         byte[] hsv = properties.Attributes["lightHsv"].AsArray<byte>([0, 0, 0]);
         if (hsv[2] > 0) hsv[2] += lightLevelBonus;
         LightHsv = hsv;
-        ParticleProperties = properties.Attributes["particleProperties"].AsArray<AdvancedParticleProperties>();
-        float additionalGravity = (float)ProjectileStack.Attributes.GetDouble("gravity", 1f);
+        ParticleProperties = [.. (from e in properties.Attributes["particleProperties"].AsArray<AdvancedParticleProperties>([]) where e != null select e)];
         var behaviorPassivePhysics = GetBehavior<EntityBehaviorPassivePhysics>();
         behaviorPassivePhysics?.GravityPerSecond *= additionalGravity;
     }
@@ -87,8 +101,8 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
     {
         if (ProjectileStack is not { }) return;
 
-        // the heck. what do you mean integer attributes get cast into longs. why do we even have a GetInt() method then?
-        lightLevelBonus = (byte)ProjectileStack.Attributes.GetLong("lightLevelBonus");
+        lightLevelBonus = (byte)ProjectileStack.Attributes.GetInt("lightLevelBonus");
+        additionalGravity = ProjectileStack.Attributes.GetFloat("gravityMultiplier", 1f);
         // var initialBurnTime = ProjectileStack.Attributes.GetFloat("initialBurnTime");
         // var burnTimeMultiplier = ProjectileStack.Attributes.GetFloat("burnTimeMultiplier");
     }

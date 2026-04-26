@@ -30,7 +30,30 @@
 			]
 		}
 	],
-	"behaviors": [],
+	"behaviorsByType": {
+		"*-crude-*": [],
+		"*-extinct": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					]
+				}
+			}
+		],
+		"*-lit": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					],
+					"canApply": false
+				}
+			}
+		]
+	},
 	"maxstacksize": 64,
 	"storageFlags": 513,
 	"shapeByType": {
@@ -155,6 +178,12 @@
 	},
 	"materialDensity": 600,
 	"attributes": {
+		"firearrows": {
+			"durationSecondsByType": {
+				"*-crude-lit": 10,
+				"*-flint-lit": 20
+			}
+		},
         "arrowEntityCodeByType": {
 			"*-lit": "firearrows:arrow-firearrow-{material}-lit",
 			"*-extinct": "firearrows:arrow-firearrow-{material}-extinct"

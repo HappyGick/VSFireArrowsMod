@@ -1,0 +1,20 @@
+[
+    {
+        "op": "addmerge",
+        "path": "/tags",
+        "value": [
+            "firearrowfuel",
+            "firearrowresin"
+        ],
+        "file": "game:itemtypes/resource/resin.json"
+    },
+    {
+        "op": "addmerge",
+        "path": "/attributes/firearrows",
+        "value": {
+            "lightLevelBonus": 2,
+            "gravityMultiplier": 1.1
+        },
+        "file": "game:itemtypes/resource/resin.json"
+    }
+]
