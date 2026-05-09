@@ -6,6 +6,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
+using System.Linq;
 
 // This adds the necessary functionality to render particles for non-Block items
 // when they're on the ground. Very ooga booga caveman to do a Postfix, but
@@ -36,17 +37,19 @@ public class RenderItemParticlesPatch
 
             float[] currentMatrix = __instance.ModelMat;
 
+            if (currentMatrix == null) return;
+
             ItemStack stack = entityitem.Itemstack;
             // my workaround for this bug: https://github.com/anegostudios/VintageStory-Issues/issues/8736
             if (stack.Collectible.Attributes is not { } attrs) return;
             if (attrs["particleProperties"] is not { } obj) return;
-            AdvancedParticleProperties[] ParticleProperties = obj.AsArray<AdvancedParticleProperties>();
+            AdvancedParticleProperties[] ParticleProperties = [.. (from p in obj.AsArray<AdvancedParticleProperties>([]) where p != null select p)];
 
             if (ParticleProperties == null || ParticleProperties.Length == 0) return; // skip the heavy calculations if we don't have particles
 
             if (stack.Block == null && stack.Collectible != null && !capi.IsGamePaused)
             {
-                // This code is copied and adapted from vsessentialsmod/EntityRenderer/EntityItemRenderer.cs::DoRender3DOpaque:200-216
+                // This code is copied and adapted from vsessentialsmod/EntityRenderer/EntityItemRenderer.cs::DoRender3DOpaque:211-227
                 // My changes were mainly to make it work as a Harmony patch.
                 FastVec3f offset = stack.Collectible.Attributes["particleOffset"].AsObject<FastVec3f>();
                 Mat4f.MulWithVec4(

@@ -52,6 +52,7 @@ public class CollectibleBehaviorResinDousable(CollectibleObject collObj) : Colle
         {
             if (_canApplyResin && sourceStack.Collectible.Tags.Overlaps(resinTags) == true)
             {
+                handling = EnumHandling.PreventSubsequent;
                 return !sinkStack.Attributes.GetBool("hasAppliedResin") ? sourceStack.StackSize : 0;
             }
         }
@@ -76,7 +77,7 @@ public class CollectibleBehaviorResinDousable(CollectibleObject collObj) : Colle
 
             if (sinkStack?.Attributes.GetBool("hasAppliedResin") == false && sourceStack.Collectible.Tags.Overlaps(resinTags))
             {
-                op.RequestedQuantity = op.CtrlDown ? sinkStack.StackSize : 1;
+                op.RequestedQuantity = op.CtrlDown ? sourceStack.StackSize : 1;
 
                 var lightLevelBonus = fireArrowAttrs["lightLevelBonus"].AsInt();
                 var gravityMultiplier = fireArrowAttrs["gravityMultiplier"].AsFloat();

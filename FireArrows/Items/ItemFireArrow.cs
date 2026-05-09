@@ -16,7 +16,9 @@ public class ItemFireArrow : ItemArrow, IIgnitable
 {
     private bool isExtinct;
     private bool isLit;
+    private bool isEmpty;
     private bool changedState = false;
+    private int duration;
     public bool IsExtinct => isExtinct;
     public CollectibleObject? ExtinctVariant { get; private set; }
     private WorldInteraction[] interactions = [];
@@ -28,8 +30,9 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         {
             AssetLocation loc = CodeWithParts("extinct");
             ExtinctVariant = api.World.GetItem(loc);
-            isExtinct = Variant["state"] == "extinct";
+            isExtinct = Variant["state"] != "lit";
             isLit = Variant["state"] == "lit";
+            isEmpty = Variant["state"] == "empty";
         }
 
         if (isExtinct)
@@ -93,7 +96,7 @@ public class ItemFireArrow : ItemArrow, IIgnitable
     {
         if (slot.Itemstack is not { }) return;
 
-        if (api.World.Side == EnumAppSide.Server && byEntity.Swimming && !IsExtinct && ExtinctVariant != null)
+        if (api.World.Side == EnumAppSide.Server && byEntity.Swimming && isLit && ExtinctVariant != null)
         {
             api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), byEntity.Pos.X + 0.5, byEntity.Pos.InternalY + 0.75, byEntity.Pos.Z + 0.5, null, false, 16);
 
@@ -135,10 +138,35 @@ public class ItemFireArrow : ItemArrow, IIgnitable
     {
         base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
 
+        var durationMultiplier = inSlot.Itemstack.Attributes.GetFloat("durationMultiplier", 1);
+        var initialDuration = Attributes["firearrows"]["durationSeconds"].AsInt(-1);
+        if (initialDuration < 0)
+        {
+            initialDuration = inSlot.Itemstack.Attributes.GetInt("durationSeconds", 300);
+            var totalDuration = initialDuration * durationMultiplier;
+            if (Variant["state"] == "extinct")
+            {
+                dsc.AppendLine();
+                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-unlit-duration", totalDuration));   
+            }
+            else if (Variant["state"] == "lit")
+            {
+                dsc.AppendLine();
+                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-duration", totalDuration));
+            }
+        }
+
         dsc.AppendLine();
         if (isExtinct)
         {
-            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-instructions"));
+            if (!isEmpty)
+            {
+                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-instructions"));
+            }
+            else
+            {
+                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-empty-instructions"));
+            }
         }
         else
         {

@@ -28,10 +28,23 @@
 	"item-arrow-firearrow-meteoriciron-extinct": "Meteoric iron fire arrow (unlit)",
 	"item-arrow-firearrow-steel-extinct": "Steel fire arrow (unlit)",
 
+	"item-arrow-firearrow-crude-empty": "Crude fire arrow (empty)",
+	"item-arrow-firearrow-flint-empty": "Flint fire arrow (empty)",
+	"item-arrow-firearrow-copper-empty": "Copper fire arrow (empty)",
+	"item-arrow-firearrow-tinbronze-empty": "Tin bronze fire arrow (empty)",
+	"item-arrow-firearrow-bismuthbronze-empty": "Bismuth bronze fire arrow (empty)",
+	"item-arrow-firearrow-blackbronze-empty": "Black bronze fire arrow (empty)",
+	"item-arrow-firearrow-iron-empty": "Iron fire arrow (empty)",
+	"item-arrow-firearrow-meteoriciron-empty": "Meteoric iron fire arrow (empty)",
+	"item-arrow-firearrow-steel-empty": "Steel fire arrow (empty)",
+
 	"item-crushedfirewood": "Crushed firewood",
 
 	"item-firearrow-flavortext": "<font color=\"#99c9f9\"><i>Because of its weight and lack of sharpness, it might not be very useful for combat. However, its fire is very bright, so it can bring light to the dark.</i></font>",
 	"item-firearrow-instructions": "Must be lit to provide light. Hold a lit torch in your left hand, then hold the arrow in your right hand, then hold right click.<br>Can also be lit the same way torches can.",
+	"item-firearrow-empty-instructions": "Needs fuel. Grab some fuel (details in the handbook) in your inventory and left click this item with it. Fuel will define its attributes.",
 	"item-firearrow-resin": "<font color=\"lightgreen\">Doused in resin.</font> +2 light level, +10% more affected by gravity",
+	"item-firearrow-duration": "Will last {0} seconds once shot",
+	"item-firearrow-unlit-duration": "Will last {0} seconds once shot, if lit",
 	"item-firearrow-hotbarhelp": "Ignite"
 }

@@ -30,7 +30,11 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
             {
                 behaviorDespawn = new EntityBehaviorDespawn(this);
                 AddBehavior(behaviorDespawn);
-                var duration = ProjectileStack.ItemAttributes["firearrows"]["durationSeconds"].AsInt(300);
+                var duration = 300;
+                if (Properties.Variant["state"] == "lit")
+                {
+                    duration = ProjectileStack.Attributes.GetInt("durationSeconds", 300);
+                }
                 behaviorDespawn.Initialize(properties, JsonObject.FromJson($"{{\"minSeconds\": {duration} }}"));
             }
         }

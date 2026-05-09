@@ -1,6 +1,9 @@
 {
 	"code": "crushedfirewood",
 	"heldTpIdleAnimation": "holdbothhands",
+	"tags": [
+		"firearrowfuel"
+	],
 	"behaviors": [
 		{
 			"name": "GroundStorable",
@@ -81,5 +84,11 @@
 			"z": 0.5299
 		},
 		"scale": 5
+	},
+	"attributes": {
+		"firearrows": {
+			"initialDurationSeconds": 20,
+			"durationMultiplier": 1.1
+		}
 	}
 }

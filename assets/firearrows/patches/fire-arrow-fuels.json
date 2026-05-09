@@ -3,7 +3,6 @@
         "op": "addmerge",
         "path": "/tags",
         "value": [
-            "firearrowfuel",
             "firearrowresin"
         ],
         "file": "game:itemtypes/resource/resin.json"
@@ -16,5 +15,26 @@
             "gravityMultiplier": 1.1
         },
         "file": "game:itemtypes/resource/resin.json"
+    },
+    {
+        "op": "replace",
+        "path": "/tagsByType",
+        "value":{
+            "*-borax": ["flux"],
+            "*-charcoal": ["firearrowfuel"],
+            "*": []
+        },
+        "file": "game:itemtypes/resource/crushed/powder.json"
+    },
+    {
+        "op": "addmerge",
+        "path": "/attributes/firearrowsByType",
+        "value": {
+            "powder-charcoal": {
+                "initialDurationSeconds": 40,
+                "durationMultiplier": 1.1
+            }
+        },
+        "file": "game:itemtypes/resource/crushed/powder.json"
     }
 ]

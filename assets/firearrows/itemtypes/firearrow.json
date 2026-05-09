@@ -26,12 +26,31 @@
 			"code": "state",
 			"states": [
 				"extinct",
-				"lit"
+				"lit",
+				"empty"
 			]
 		}
 	],
+	"skipVariants": [
+		"arrow-firearrow-crude-empty",
+		"arrow-firearrow-flint-empty"
+	],
 	"behaviorsByType": {
 		"*-crude-*": [],
+		"*-empty": [
+			{
+				"name": "firearrows.fuelfillable",
+				"properties": {
+					"tags": [
+						"firearrowfuel"
+					],
+					"filledVariant": {
+						"type": "state",
+						"name": "extinct"
+					}
+				}
+			}
+		],
 		"*-extinct": [
 			{
 				"name": "firearrows.resindousable",
@@ -39,6 +58,18 @@
 					"tags": [
 						"firearrowresin"
 					]
+				}
+			},
+			{
+				"name": "firearrows.fuelfillable",
+				"properties": {
+					"tags": [
+						"firearrowfuel"
+					],
+					"filledVariant": {
+						"type": "state",
+						"name": "extinct"
+					}
 				}
 			}
 		],
@@ -51,32 +82,41 @@
 					],
 					"canApply": false
 				}
+			},
+			{
+				"name": "firearrows.fuelfillable",
+				"properties": {
+					"tags": [
+						"firearrowfuel"
+					],
+					"filledVariant": {
+						"type": "state",
+						"name": "extinct"
+					},
+					"canApply": false
+				}
 			}
 		]
 	},
 	"maxstacksize": 64,
 	"storageFlags": 513,
 	"shapeByType": {
-		"*-extinct": { "base": "firearrows:tool/firearrow" },
-		"*-lit": { "base": "firearrows:tool/firearrow-lit" }
+		"*-lit": { "base": "firearrows:tool/firearrow-lit" },
+		"*": { "base": "firearrows:tool/firearrow" }
 	},
     "texturesByType": {
-		"*-extinct": {
-			"material": {
-				"base": "game:block/hay/normal-top"
-			}
-		},
 		"*-lit": {
 			"material": {
 				"base": "firearrows:materials/flammable-lit"
 			}
+		},
+		"*": {
+			"material": {
+				"base": "game:block/hay/normal-top"
+			}
 		}
     },
 	"combustiblePropsbyType": {
-		"*-lit": {
-			"burnTemperature": 600,
-			"burnDuration": 8
-		},
 		"*-extinct": {
 			"burnTemperature": 600,
 			"burnDuration": 8,
@@ -86,6 +126,10 @@
 			"smeltingType": "convert",
 			"smeltedStack": { "type": "item", "code": "arrow-firearrow-{material}-lit" },
 			"requiresContainer": false
+		},
+		"*": {
+			"burnTemperature": 600,
+			"burnDuration": 8
 		}
 	},
 	"creativeinventory": { "general": ["*"], "items": ["*"], "tools": ["*"] },
@@ -168,7 +212,7 @@
 				"windAffectednes": 0.5
 			}
 		],
-		"*-extinct": []
+		"*": []
 	},
 	"lightHsvByType": {
 		"*-crude-lit": [4, 4, 6],
@@ -182,12 +226,13 @@
 			"durationSecondsByType": {
 				"*-crude-lit": 10,
 				"*-flint-lit": 20
+			},
+			"hasFuelByType": {
+				"*-empty": false,
+				"*": true
 			}
 		},
-        "arrowEntityCodeByType": {
-			"*-lit": "firearrows:arrow-firearrow-{material}-lit",
-			"*-extinct": "firearrows:arrow-firearrow-{material}-extinct"
-		},
+        "arrowEntityCode": "firearrows:arrow-firearrow-{material}-{state}",
 		"damageByType": {
 			"*-crude-*": -0.9,
 			"*-flint-*": -0.75,
@@ -264,7 +309,7 @@
 					"windAffectednes": 0.5
 				}
 			],
-			"*-extinct": []
+			"*": []
 		},
 		"particleOffsetByType": {
 			"*-lit": {
@@ -275,7 +320,7 @@
 		},
 		"attachableShapeByType": {
 			"*-lit": "firearrows:entity/nonliving/firearrow-lit",
-			"*-extinct": "firearrows:entity/nonliving/firearrow"
+			"*": "firearrows:entity/nonliving/firearrow"
 		},
 		"handbook": {
 			"groupBy": ["arrow-*"]

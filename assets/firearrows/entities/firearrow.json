@@ -2,7 +2,7 @@
 	"code": "arrow",
 	"classByType": {
 		"*-lit": "firearrows.arrow-firearrow-entity",
-		"*-extinct": "firearrows.arrow-break-on-block-collide"
+		"*": "firearrows.arrow-break-on-block-collide"
 	},
 	"variantGroups": [
 		{
@@ -29,7 +29,8 @@
 			"code": "state",
 			"states": [
 				"lit",
-				"extinct"
+				"extinct",
+				"empty"
 			]
 		}
 	],
@@ -44,7 +45,7 @@
 			"*-flint-lit": [4, 4, 8],
 			"*-steel-lit": [4, 4, 14],
 			"*-lit": [4, 4, 12],
-			"*-extinct": [0, 0, 0]
+			"*": [0, 0, 0]
 		},
 		"particlePropertiesByType": {
 			"*-lit": [
@@ -102,7 +103,7 @@
 					"windAffectednes": 0.5
 				}
 			],
-			"*-extinct": []
+			"*": []
 		}
 	},
 	"hitboxSize": {
@@ -114,18 +115,18 @@
 		"size": 0.75,
 		"renderer": "Shape",
 		"shapeByType": {
-			"*-extinct": { "base": "firearrows:entity/nonliving/firearrow" },
-			"*-lit": { "base": "firearrows:entity/nonliving/firearrow-lit" }
+			"*-lit": { "base": "firearrows:entity/nonliving/firearrow-lit" },
+			"*": { "base": "firearrows:entity/nonliving/firearrow" }
 		},
 		"texturesByType": {
-			"*-extinct": {
-				"material": {
-					"base": "game:block/hay/normal-top"
-				}
-			},
 			"*-lit": {
 				"material": {
 					"base": "firearrows:materials/flammable-lit"
+				}
+			},
+			"*": {
+				"material": {
+					"base": "game:block/hay/normal-top"
 				}
 			}
 		},

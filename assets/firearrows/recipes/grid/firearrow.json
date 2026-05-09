@@ -25,26 +25,14 @@
 		"output": { "type": "item", "code": "firearrows:arrow-firearrow-flint-extinct", "quantity": 1 }
 	},
 	{
-		"ingredientPattern": "AR",
+		"ingredientPattern": "H,S,F",
 		"ingredients": {
-            "A": { "type": "item", "code": "game:resin" },
-			"R": {
-				"type": "item",
-				"code": "firearrows:arrow-firearrow-flint-extinct"
-			}
+			"H": { "type": "item", "code": "firearrows:firearrowhead-*", "skipVariants": ["flint"], "name": "material" },
+			"S": { "type": "item", "code": "game:stick" },
+			"F": { "type": "item", "code": "game:feather" }
 		},
-		"width": 2,
-		"height": 1,
-		"shapeless": true,
-		"output": {
-			"type": "item",
-			"code": "firearrows:arrow-firearrow-flint-extinct",
-			"quantity": 1,
-			"attributes": {
-				"hasAppliedResin": true,
-				"lightLevelBonus": 2,
-				"gravity": 1.25
-			}
-		}
+		"width": 1,
+		"height": 3,
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-{material}-empty", "quantity": 1 }
 	}
 ]
