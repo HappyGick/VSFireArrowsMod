@@ -156,6 +156,13 @@ public class ItemFireArrow : ItemArrow, IIgnitable
             }
         }
 
+        var igniteChance = Attributes["igniteChanceOnImpact"].AsFloat(0);
+        if (igniteChance > 0 && Variant["state"] == "lit")
+        {
+            dsc.AppendLine();
+            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-ignitechance", Math.Round(igniteChance * 100)));
+        }
+
         dsc.AppendLine();
         if (isExtinct)
         {

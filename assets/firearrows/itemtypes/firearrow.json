@@ -37,6 +37,27 @@
 	],
 	"behaviorsByType": {
 		"*-crude-*": [],
+		"*-flint-extinct": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					]
+				}
+			}
+		],
+		"*-flint-lit": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					],
+					"canApply": false
+				}
+			}
+		],
 		"*-empty": [
 			{
 				"name": "firearrows.fuelfillable",
@@ -231,6 +252,14 @@
 				"*-empty": false,
 				"*": true
 			}
+		},
+		"igniteChanceOnImpactByType": {
+			"*-empty": 0.0,
+			"*-extinct": 0.0,
+			"*-crude-lit": 0.0,
+			"*-flint-lit": 0.0,
+			"*-steel-lit": 0.4,
+			"*": 0.3
 		},
         "arrowEntityCode": "firearrows:arrow-firearrow-{material}-{state}",
 		"damageByType": {

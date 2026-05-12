@@ -39,6 +39,8 @@
 	"item-arrow-firearrow-steel-empty": "Steel fire arrow (empty)",
 
 	"item-crushedfirewood": "Crushed firewood",
+	"item-reinforcedstick": "Reinforced stick",
+	"itemdesc-reinforcedstick": "A stick capable of resisting a lot of heat. Can only be used to craft steel fire arrows.",
 
 	"item-firearrow-flavortext": "<font color=\"#99c9f9\"><i>Because of its weight and lack of sharpness, it might not be very useful for combat. However, its fire is very bright, so it can bring light to the dark.</i></font>",
 	"item-firearrow-instructions": "Must be lit to provide light. Hold a lit torch in your left hand, then hold the arrow in your right hand, then hold right click.<br>Can also be lit the same way torches can.",
@@ -46,5 +48,6 @@
 	"item-firearrow-resin": "<font color=\"lightgreen\">Doused in resin.</font> +2 light level, +10% more affected by gravity",
 	"item-firearrow-duration": "Will last {0} seconds once shot",
 	"item-firearrow-unlit-duration": "Will last {0} seconds once shot, if lit",
+	"item-firearrow-ignitechance": "{0}% chance of igniting enemies on impact",
 	"item-firearrow-hotbarhelp": "Ignite"
 }

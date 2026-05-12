@@ -19,6 +19,8 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
 
     AdvancedParticleProperties[] ParticleProperties = [];
 
+    float IgniteOnImpactChance = 0f;
+
     public override void Initialize(EntityProperties properties, ICoreAPI api, long InChunkIndex3d)
     {
         base.Initialize(properties, api, InChunkIndex3d);
@@ -47,6 +49,8 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
         ParticleProperties = [.. (from e in properties.Attributes["particleProperties"].AsArray<AdvancedParticleProperties>([]) where e != null select e)];
         var behaviorPassivePhysics = GetBehavior<EntityBehaviorPassivePhysics>();
         behaviorPassivePhysics?.GravityPerSecond *= additionalGravity;
+
+        IgniteOnImpactChance = ProjectileStack.Attributes.GetFloat("igniteOnImpactChance", 0f);
     }
 
     public override void OnGameTick(float dt)
@@ -68,13 +72,13 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
             ParticleProperties = [];
             if (Properties.Variant["material"] != "crude")
             {
-                AssetLocation newCode = this.CodeWithVariantEntity("state", "extinct");
+                AssetLocation newCode = this.CodeWithVariantEntity("state", "empty");
                 EntityProperties type = World.GetEntityType(newCode);
                 
                 Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
                 var entityarrow = newEntity as IProjectile;
 
-                var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "extinct");
+                var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "empty");
                 var item = World.GetItem(assetLoc);
                 var stack = new ItemStack(item, ProjectileStack.StackSize);
 
@@ -99,6 +103,36 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
             Api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), Pos.X + 0.5, Pos.InternalY + 0.75, Pos.Z + 0.5, null, false, 16);
             Die();
         }
+    }
+
+    protected override void ImpactOnEntity(Entity target)
+    {
+        if (!Alive) return;
+
+        bool canDealDamage = CanDealDamage(target);
+
+        if (canDealDamage && World.Side == EnumAppSide.Server)
+        {
+            World.PlaySoundAt(impactSound, this, null, false, 24);
+
+            bool dealtDamage = DealDamage(target);
+
+            if (dealtDamage && World.Rand.NextDouble() >= IgniteOnImpactChance)
+            {
+                target.Ignite();
+            }
+
+            DamageProjectile(target);
+
+            if (FiredBy is EntityPlayer player && dealtDamage)
+            {
+                World.PlaySoundFor(hitNotifySound, player.Player, false, 24);
+            }
+        }
+
+        EntityHit = true;
+        msCollide = World.ElapsedMilliseconds;
+        Pos.Motion.Set(0, 0, 0);
     }
 
     private void LoadArrowProperties()

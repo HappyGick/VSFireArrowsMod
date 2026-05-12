@@ -27,12 +27,23 @@
 	{
 		"ingredientPattern": "H,S,F",
 		"ingredients": {
-			"H": { "type": "item", "code": "firearrows:firearrowhead-*", "skipVariants": ["flint"], "name": "material" },
+			"H": { "type": "item", "code": "firearrows:firearrowhead-*", "skipVariants": ["flint", "steel"], "name": "material" },
 			"S": { "type": "item", "code": "game:stick" },
 			"F": { "type": "item", "code": "game:feather" }
 		},
 		"width": 1,
 		"height": 3,
 		"output": { "type": "item", "code": "firearrows:arrow-firearrow-{material}-empty", "quantity": 1 }
+	},
+	{
+		"ingredientPattern": "H,S,F",
+		"ingredients": {
+			"H": { "type": "item", "code": "firearrows:firearrowhead-steel" },
+			"S": { "type": "item", "code": "firearrows:reinforcedstick" },
+			"F": { "type": "item", "code": "game:feather" }
+		},
+		"width": 1,
+		"height": 3,
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-steel-empty", "quantity": 1 }
 	}
 ]
