@@ -1,3 +1,4 @@
+using System;
 using Vintagestory.API.Client;
 using Vintagestory.GameContent;
 
@@ -11,7 +12,8 @@ public class EntityBreakOnImpactWithBlocksArrow : EntityProjectile
         // only execute if collided with blocks
         if (res || impactSpeed <= minAttackSpeed || World is IClientWorldAccessor || World.ElapsedMilliseconds <= msCollide + 250) return res;
 
-        if (World.Rand.NextDouble() >= DropOnImpactChance)
+        var rand = World.Rand.NextDouble();
+        if (rand >= DropOnImpactChance)
         {
             Die();
         }

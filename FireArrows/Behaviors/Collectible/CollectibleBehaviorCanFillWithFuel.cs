@@ -10,7 +10,9 @@ namespace FireArrows.Behaviors.Collectible;
 public class CollectibleBehaviorCanFillWithFuel(CollectibleObject collObj) : CollectibleBehavior(collObj)
 {
     public TagSet fuelTags = TagSet.Empty;
+    public TagSet baseFuelTags = TagSet.Empty;
     private string[] _fuelTagsArr = [];
+    private string[] _baseFuelTagsArr = [];
     private bool _canApplyFuel = true;
     private string filledVariantType = "";
     private string filledVariantName = "";
@@ -19,6 +21,7 @@ public class CollectibleBehaviorCanFillWithFuel(CollectibleObject collObj) : Col
     {
         base.OnLoaded(api);
         api.CollectibleTagRegistry.TryCreateTagSetAndLogIssues(out fuelTags, _fuelTagsArr);
+        api.CollectibleTagRegistry.TryCreateTagSetAndLogIssues(out baseFuelTags, _baseFuelTagsArr);
     }
 
     public override void Initialize(JsonObject properties)
@@ -28,6 +31,13 @@ public class CollectibleBehaviorCanFillWithFuel(CollectibleObject collObj) : Col
         if (nonNullFuelTagsAttr != null)
         {
             _fuelTagsArr = [.. nonNullFuelTagsAttr];
+        }
+
+        var baseFuelTagsAttr = properties["baseFuelTags"].AsArray<string>();
+        var nonNullbaseFuelTagsAttr = from tag in baseFuelTagsAttr where tag != null select tag;
+        if (nonNullbaseFuelTagsAttr != null)
+        {
+            _baseFuelTagsArr = [.. nonNullbaseFuelTagsAttr];
         }
 
         var applyFuelAttr = properties["canApply"].AsBool(true);
@@ -43,7 +53,14 @@ public class CollectibleBehaviorCanFillWithFuel(CollectibleObject collObj) : Col
         handling = EnumHandling.Handled;
         if (priority == EnumMergePriority.DirectMerge)
         {
-            if (_canApplyFuel && sourceStack.Collectible.Tags.Overlaps(fuelTags) == true)
+            if (
+                _canApplyFuel &&
+                (sourceStack.Collectible.Tags.Overlaps(fuelTags) == true ||
+                (
+                    sinkStack.ItemAttributes["firearrows"]["hasFuel"].AsBool() == false &&
+                    sourceStack.Collectible.Tags.Overlaps(baseFuelTags) == true
+                ))
+            )
             {
                 handling = EnumHandling.PreventSubsequent;
                 return sourceStack.StackSize;
@@ -68,20 +85,25 @@ public class CollectibleBehaviorCanFillWithFuel(CollectibleObject collObj) : Col
                 return;
             }
 
-            if (sourceStack.Collectible.Tags.Overlaps(fuelTags))
+            if (sourceStack.Collectible.Tags.Overlaps(fuelTags) || sourceStack.Collectible.Tags.Overlaps(baseFuelTags))
             {
                 op.RequestedQuantity = op.CtrlDown ? sourceStack.StackSize : 1;
 
                 var initialDurationSeconds = fireArrowAttrs["initialDurationSeconds"].AsInt();
                 var durationMultiplier = fireArrowAttrs["durationMultiplier"].AsFloat();
+                var bonusIgniteChance = fireArrowAttrs["bonusIgniteChance"].AsFloat();
+                var lightLevelBonus = fireArrowAttrs["lightLevelBonus"].AsInt();
 
                 if (sinkStack.StackSize == 1 || (op.CtrlDown && sinkStack.StackSize <= sourceStack.StackSize))
                 {
+                    if (op.CtrlDown) op.RequestedQuantity = sinkStack.StackSize;
                     if (sinkStack.ItemAttributes["firearrows"]["hasFuel"].AsBool() == false)
                     {
                         var filledVariant = sinkStack.Collectible.CodeWithVariant(filledVariantType, filledVariantName);
                         var newStack = new ItemStack(op.World.GetItem(filledVariant), sinkStack.StackSize);
                         sinkStack.Attributes.SetInt("durationSeconds", initialDurationSeconds);
+                        sinkStack.Attributes.SetFloat("bonusIgniteChance", bonusIgniteChance);
+                        sinkStack.Attributes.SetInt("lightLevelBonus", lightLevelBonus);
                         newStack.Attributes = sinkStack.Attributes.Clone();
                         op.SinkSlot.Itemstack = newStack;
                     }
@@ -99,6 +121,8 @@ public class CollectibleBehaviorCanFillWithFuel(CollectibleObject collObj) : Col
                         var filledVariant = stackToGive.Collectible.CodeWithVariant(filledVariantType, filledVariantName);
                         var newStack = new ItemStack(op.World.GetItem(filledVariant), stackToGive.StackSize);
                         stackToGive.Attributes.SetInt("durationSeconds", initialDurationSeconds);
+                        stackToGive.Attributes.SetFloat("bonusIgniteChance", bonusIgniteChance);
+                        stackToGive.Attributes.SetFloat("lightLevelBonus", bonusIgniteChance);
                         newStack.Attributes = stackToGive.Attributes.Clone();
                         stackToGive = newStack;
                     }

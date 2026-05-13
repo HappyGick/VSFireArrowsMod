@@ -49,5 +49,8 @@
 	"item-firearrow-duration": "Will last {0} seconds once shot",
 	"item-firearrow-unlit-duration": "Will last {0} seconds once shot, if lit",
 	"item-firearrow-ignitechance": "{0}% chance of igniting enemies on impact",
+	"item-firearrow-ignitechance-unlit": "{0}% chance of igniting enemies on impact, if lit",
+	"item-firearrow-ignitechance-bonus": "<font color=\"lightgreen\">{0}</font>% chance of igniting enemies on impact",
+	"item-firearrow-ignitechance-bonus-unlit": "<font color=\"lightgreen\">{0}</font>% chance of igniting enemies on impact, if lit",
 	"item-firearrow-hotbarhelp": "Ignite"
 }

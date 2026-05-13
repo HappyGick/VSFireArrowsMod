@@ -5,7 +5,17 @@
         "value": [
             "firearrowresin"
         ],
-        "file": "game:itemtypes/resource/resin.json"
+        "file": "game:itemtypes/resource/resin.json",
+        "side": "Server"
+    },
+    {
+        "op": "add",
+        "path": "/tags",
+        "value": [
+            "firearrowbasefuel"
+        ],
+        "file": "game:itemtypes/resource/crushed/blastingpowder.json",
+        "side": "Server"
     },
     {
         "op": "add",
@@ -35,5 +45,16 @@
             }
         },
         "file": "game:itemtypes/resource/crushed/powder.json"
+    },
+    {
+        "op": "addmerge",
+        "path": "/attributes/firearrows",
+        "value": {
+            "initialDurationSeconds": 40,
+            "durationMultiplier": 1.0,
+            "bonusIgniteChance": 0.5,
+            "lightLevelBonus": 2
+        },
+        "file": "game:itemtypes/resource/crushed/blastingpowder.json"
     }
 ]

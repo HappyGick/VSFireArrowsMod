@@ -19,7 +19,7 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
 
     AdvancedParticleProperties[] ParticleProperties = [];
 
-    float IgniteOnImpactChance = 0f;
+    float IgniteChanceOnImpact = 0f;
 
     public override void Initialize(EntityProperties properties, ICoreAPI api, long InChunkIndex3d)
     {
@@ -35,10 +35,21 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
                 var duration = 300;
                 if (Properties.Variant["state"] == "lit")
                 {
-                    duration = ProjectileStack.Attributes.GetInt("durationSeconds", 300);
+                    duration = ProjectileStack.Attributes.GetInt("durationSeconds", -1);
+                    if (duration < 0)
+                    {
+                        if (ProjectileStack.Collectible?.Attributes != null)
+                            duration = ProjectileStack.ItemAttributes["firearrows"]["durationSeconds"].AsInt(300);
+                        else
+                            duration = 300;
+                    }
                 }
                 behaviorDespawn.Initialize(properties, JsonObject.FromJson($"{{\"minSeconds\": {duration} }}"));
             }
+            var bonusIgniteChance = ProjectileStack.Attributes.GetFloat("bonusIgniteChance", 0);
+            if (ProjectileStack.Collectible?.Attributes != null)
+                IgniteChanceOnImpact = ProjectileStack.ItemAttributes["igniteChanceOnImpact"].AsFloat(0);
+            IgniteChanceOnImpact += bonusIgniteChance;
         }
 
         LoadArrowProperties();
@@ -49,8 +60,6 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
         ParticleProperties = [.. (from e in properties.Attributes["particleProperties"].AsArray<AdvancedParticleProperties>([]) where e != null select e)];
         var behaviorPassivePhysics = GetBehavior<EntityBehaviorPassivePhysics>();
         behaviorPassivePhysics?.GravityPerSecond *= additionalGravity;
-
-        IgniteOnImpactChance = ProjectileStack.Attributes.GetFloat("igniteOnImpactChance", 0f);
     }
 
     public override void OnGameTick(float dt)
@@ -73,13 +82,23 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
             if (Properties.Variant["material"] != "crude")
             {
                 AssetLocation newCode = this.CodeWithVariantEntity("state", "empty");
-                EntityProperties type = World.GetEntityType(newCode);
+                var type = World.GetEntityType(newCode);
+                if (type == null)
+                {
+                    newCode = this.CodeWithVariantEntity("state", "extinct");
+                    type = World.GetEntityType(newCode);
+                }
                 
                 Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
                 var entityarrow = newEntity as IProjectile;
 
                 var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "empty");
                 var item = World.GetItem(assetLoc);
+                if (item == null)
+                {
+                    assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "extinct");
+                    item = World.GetItem(assetLoc);
+                }
                 var stack = new ItemStack(item, ProjectileStack.StackSize);
 
                 entityarrow.FiredBy = FiredBy;
@@ -117,7 +136,7 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
 
             bool dealtDamage = DealDamage(target);
 
-            if (dealtDamage && World.Rand.NextDouble() >= IgniteOnImpactChance)
+            if (dealtDamage && World.Rand.NextDouble() < IgniteChanceOnImpact)
             {
                 target.Ignite();
             }
@@ -141,8 +160,6 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
 
         lightLevelBonus = (byte)ProjectileStack.Attributes.GetInt("lightLevelBonus");
         additionalGravity = ProjectileStack.Attributes.GetFloat("gravityMultiplier", 1f);
-        // var initialBurnTime = ProjectileStack.Attributes.GetFloat("initialBurnTime");
-        // var burnTimeMultiplier = ProjectileStack.Attributes.GetFloat("burnTimeMultiplier");
     }
 
     private bool RenderParticles(Vec3d atPosition, IWorldAccessor world, float dt)

@@ -84,6 +84,7 @@ public class CollectibleBehaviorResinDousable(CollectibleObject collObj) : Colle
 
                 if (sinkStack.StackSize == 1 || (op.CtrlDown && sinkStack.StackSize <= sourceStack.StackSize))
                 {
+                    if (op.CtrlDown) op.RequestedQuantity = sinkStack.StackSize;
                     sinkStack.Attributes.SetInt("lightLevelBonus", lightLevelBonus);
                     sinkStack.Attributes.SetFloat("gravityMultiplier", gravityMultiplier);
                     sinkStack.Attributes.SetBool("hasAppliedResin", true);

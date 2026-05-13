@@ -10,7 +10,7 @@
 		"width": 3,
 		"height": 2,
 		"output": { "type": "item", "code": "firearrows:arrow-firearrow-crude-extinct", "quantity": 1  },
-		"requiresTrait": "game:bowyer"
+		"requiresTrait": "bowyer"
 	},
 	{
 		"ingredientPattern": "GH_,_S_,_F_",

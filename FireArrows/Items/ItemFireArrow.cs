@@ -91,6 +91,64 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         return base.GetLightHsv(blockAccessor, pos, stack);
     }
 
+    public override bool CanSmelt(IWorldAccessor world, ISlotProvider cookingSlotsProvider, ItemStack inputStack, ItemStack outputStack)
+    {
+        // Also a bespoke version of CanSmelt because of course it ALSO doesn't take into consideration
+        // attributes!
+        CombustibleProperties combustibleProperties = GetCombustibleProperties(world, inputStack, null);
+        var itemStack = combustibleProperties?.SmeltedStack?.ResolvedItemstack;
+        if (itemStack != null && inputStack.StackSize >= combustibleProperties.SmeltedRatio && combustibleProperties.MeltingPoint > 0 && (combustibleProperties.SmeltingType != EnumSmeltType.Fire || world.Config.GetString("allowOpenFireFiring").ToBool()))
+        {
+            itemStack.Attributes = inputStack.Attributes.Clone();
+            if (outputStack != null)
+            {
+                return outputStack.Collectible.GetMergableQuantity(outputStack, itemStack, EnumMergePriority.AutoMerge) >= itemStack.StackSize;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public override void DoSmelt(IWorldAccessor world, ISlotProvider cookingSlotsProvider, ItemSlot inputSlot, ItemSlot outputSlot)
+    {
+        // ... so frustrating. Smelting does not conserve itemstack attributes.
+        // Just when I thought nothing could go wrong. Here's a bespoke version of
+        // the original DoSmelt. Clones input Itemstack Attributes. Yay.
+        if (CanSmelt(world, cookingSlotsProvider, inputSlot.Itemstack, outputSlot.Itemstack))
+        {
+            CombustibleProperties combustibleProperties = inputSlot.Itemstack.Collectible.GetCombustibleProperties(world, inputSlot.Itemstack, null);
+            ItemStack itemStack = combustibleProperties.SmeltedStack.ResolvedItemstack.Clone();
+            itemStack.Attributes = inputSlot.Itemstack.Attributes.Clone();
+
+            if (outputSlot.Itemstack == null)
+            {
+                outputSlot.Itemstack = itemStack;
+                outputSlot.Itemstack.StackSize = itemStack.StackSize;
+            }
+            else
+            {
+                itemStack.StackSize = itemStack.StackSize;
+                ItemStackMergeOperation itemStackMergeOperation = new(world, EnumMouseButton.Left, 0, EnumMergePriority.ConfirmedMerge, itemStack.StackSize)
+                {
+                    SourceSlot = new DummySlot(itemStack),
+                    SinkSlot = new DummySlot(outputSlot.Itemstack)
+                };
+                outputSlot.Itemstack.Collectible.TryMergeStacks(itemStackMergeOperation);
+                outputSlot.Itemstack = itemStackMergeOperation.SinkSlot.Itemstack;
+            }
+
+            inputSlot.Itemstack.StackSize -= combustibleProperties.SmeltedRatio;
+            if (inputSlot.Itemstack.StackSize <= 0)
+            {
+                inputSlot.Itemstack = null;
+            }
+
+            outputSlot.MarkDirty();
+        }
+    }
+
 #region Held
     public override void OnHeldIdle(ItemSlot slot, EntityAgent byEntity)
     {
@@ -134,33 +192,58 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         ];
     }
 
+    private void DisplayDurationDesc(StringBuilder dsc, float duration)
+    {
+        if (Variant["state"] == "extinct")
+        {
+            dsc.AppendLine();
+            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-unlit-duration", duration));   
+        }
+        else if (Variant["state"] == "lit")
+        {
+            dsc.AppendLine();
+            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-duration", duration));
+        }
+    }
+
+    private void DisplayIgnitionAwareDesc(StringBuilder dsc, string baseLangCode, params object[] args)
+    {
+        if (Variant["state"] == "lit")
+        {
+            dsc.AppendLine(Lang.Get(baseLangCode, args));   
+        }
+        else
+        {
+            dsc.AppendLine(Lang.Get(baseLangCode + "-unlit", args));
+        }
+    }
+
     public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
     {
         base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
 
         var durationMultiplier = inSlot.Itemstack.Attributes.GetFloat("durationMultiplier", 1);
-        var initialDuration = Attributes["firearrows"]["durationSeconds"].AsInt(-1);
-        if (initialDuration < 0)
+        float duration = Attributes["firearrows"]["durationSeconds"].AsInt(-1);
+        if (duration < 0)
         {
-            initialDuration = inSlot.Itemstack.Attributes.GetInt("durationSeconds", 300);
-            var totalDuration = initialDuration * durationMultiplier;
-            if (Variant["state"] == "extinct")
-            {
-                dsc.AppendLine();
-                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-unlit-duration", totalDuration));   
-            }
-            else if (Variant["state"] == "lit")
-            {
-                dsc.AppendLine();
-                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-duration", totalDuration));
-            }
+            duration = inSlot.Itemstack.Attributes.GetInt("durationSeconds", 300);
+            duration *= durationMultiplier;
         }
+        DisplayDurationDesc(dsc, duration);
 
         var igniteChance = Attributes["igniteChanceOnImpact"].AsFloat(0);
-        if (igniteChance > 0 && Variant["state"] == "lit")
+        if (igniteChance > 0)
         {
             dsc.AppendLine();
-            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-ignitechance", Math.Round(igniteChance * 100)));
+            var bonusIgniteChance = inSlot.Itemstack.Attributes.GetFloat("bonusIgniteChance", 0);
+            if (bonusIgniteChance > 0)
+            {
+                DisplayIgnitionAwareDesc(dsc, "firearrows:item-firearrow-ignitechance-bonus", Math.Round((igniteChance + bonusIgniteChance) * 100));
+            }
+            else
+            {
+                DisplayIgnitionAwareDesc(dsc, "firearrows:item-firearrow-ignitechance", Math.Round(igniteChance * 100));
+            }
         }
 
         dsc.AppendLine();

@@ -65,6 +65,9 @@
 					"tags": [
 						"firearrowfuel"
 					],
+					"baseFuelTags": [
+						"firearrowbasefuel"
+					],
 					"filledVariant": {
 						"type": "state",
 						"name": "extinct"
@@ -86,6 +89,9 @@
 				"properties": {
 					"tags": [
 						"firearrowfuel"
+					],
+					"baseFuelTags": [
+						"firearrowbasefuel"
 					],
 					"filledVariant": {
 						"type": "state",
@@ -109,6 +115,9 @@
 				"properties": {
 					"tags": [
 						"firearrowfuel"
+					],
+					"baseFuelTags": [
+						"firearrowbasefuel"
 					],
 					"filledVariant": {
 						"type": "state",
@@ -245,8 +254,8 @@
 	"attributes": {
 		"firearrows": {
 			"durationSecondsByType": {
-				"*-crude-lit": 10,
-				"*-flint-lit": 20
+				"*-crude-*": 10,
+				"*-flint-*": 20
 			},
 			"hasFuelByType": {
 				"*-empty": false,
@@ -254,11 +263,9 @@
 			}
 		},
 		"igniteChanceOnImpactByType": {
-			"*-empty": 0.0,
-			"*-extinct": 0.0,
-			"*-crude-lit": 0.0,
-			"*-flint-lit": 0.0,
-			"*-steel-lit": 0.4,
+			"*-crude-*": 0.0,
+			"*-flint-*": 0.0,
+			"*-steel-*": 0.4,
 			"*": 0.3
 		},
         "arrowEntityCode": "firearrows:arrow-firearrow-{material}-{state}",
