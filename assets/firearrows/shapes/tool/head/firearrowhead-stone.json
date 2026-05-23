@@ -1,0 +1,530 @@
+{
+  "editor": {
+    "backdrops": [],
+    "attachments": []
+  },
+  "textures": {
+    "material": "game:block/stone/flint"
+  },
+  "elements": [
+    {
+      "name": "Cube9",
+      "from":[9.3999996185302734,0.40000000596046448,8.0],
+      "to":[9.8999996185302734,0.60000000596046443,8.4],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[4.0,14.0,4.5,14.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[11.0,12.5,11.5,13.0],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[7.5,13.5,8.0,14.0],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[9.5,12.0,10.0,12.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[7.5,12.5,8.0,13.0],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[10.0,12.0,10.5,12.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.3999996185302734,0.40000000596046459,8.0],
+      "rotationZ": 60.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube6",
+      "from":[7.5,0.40000000596046448,8.4],
+      "to":[9.5,0.60000000596046443,8.9],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[4.0,14.0,6.0,14.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[11.0,12.5,11.5,13.0],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[7.5,13.5,9.5,14.0],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[9.5,12.0,10.0,12.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[2.0,13.0,4.0,13.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[10.0,12.0,12.0,12.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[10.0,0.40000000596046448,8.4],
+      "rotationX": 0.99999982422952627,
+      "rotationY": 6.999999880296456,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube5",
+      "from":[7.5,0.4,7.5],
+      "to":[9.5,0.6,8.0],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[4.0,14.0,6.0,14.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[11.0,12.5,11.5,13.0],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[7.5,13.5,9.5,14.0],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[9.5,12.0,10.0,12.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[7.0,10.0,9.0,10.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[10.0,12.0,12.0,12.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[10.0,0.4,8.0],
+      "rotationY": -6.999999880296456,
+      "rotationZ": -0.99999982422952627,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube1",
+      "from":[9.0,0.4,7.7],
+      "to":[9.5,0.6,8.7],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[4.0,14.0,4.5,14.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[11.0,12.5,12.0,13.0],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[7.5,13.5,8.0,14.0],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[9.5,12.0,10.5,12.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[7.0,8.0,7.5,9.0],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[10.0,12.0,10.5,13.0],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.0,0.4,7.7],
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube",
+      "from":[9.1999998092651367,0.5,8.0],
+      "to":[9.6999998092651367,0.70000000298023224,8.4000000059604645],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.1999998092651367,0.5,8.0],
+      "rotationZ": -60.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube (2)",
+      "from":[9.4600000381469727,0.74000000953674316,7.9899997711181641],
+      "to":[10.860000014305115,0.9400000125169754,8.4099997580051422],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.4600000381469727,0.74000000953674316,7.9899997711181641],
+      "rotationZ": -4.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube (3)",
+      "from":[9.4600000381469727,0.05000000074505806,7.9899997711181641],
+      "to":[10.860000014305115,0.2500000037252903,8.4099997580051422],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.4600000381469727,0.05000000074505806,7.9899997711181641],
+      "rotationZ": 4.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube (4)",
+      "from":[9.3000001907348633,0.30000001192092896,8.40000057220459],
+      "to":[9.8000001907348633,0.50000001490116119,8.8000005781650543],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.3000001907348633,0.30000001192092896,8.40000057220459],
+      "rotationX": -90.0,
+      "rotationZ": -60.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube (5)",
+      "from":[9.5,0.30000001192092896,8.09999942779541],
+      "to":[10.0,0.50000001490116119,8.4999994337558746],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.5,0.30000001192092896,8.09999942779541],
+      "rotationX": -90.0,
+      "rotationZ": 60.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube (6)",
+      "from":[9.5600004196167,0.70999997854232788,7.559999942779541],
+      "to":[10.960000395774841,0.929999977350235,7.9799999296665192],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.5600004196167,0.70999997854232788,7.559999942779541],
+      "rotationX": 90.0,
+      "rotationZ": 4.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    },
+    {
+      "name": "Cube (7)",
+      "from":[9.5399999618530273,0.70999997854232788,8.6400003433227539],
+      "to":[10.939999938011169,0.929999977350235,9.0600003302097321],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "east": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "south": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "west": {
+          "texture": "#material",
+          "uv":[0.0,0.0,0.5,0.5],
+          "enabled": true
+        },
+        "up": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        },
+        "down": {
+          "texture": "#material",
+          "uv":[0.0,0.0,1.0,0.5],
+          "enabled": true
+        }
+      },
+      "rotationOrigin":[9.5399999618530273,0.70999997854232788,8.6400003433227539],
+      "rotationX": 90.0,
+      "rotationZ": -4.0,
+      "scaleX": 1.0,
+      "scaleY": 1.0,
+      "scaleZ": 1.0,
+      "renderPass": -1,
+      "renderInEditor": true,
+      "uv":[0.0,0.0]
+    }
+  ],
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+    "material": [
+      16,
+      16
+    ]
+  }
+}
