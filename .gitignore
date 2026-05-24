@@ -7,6 +7,10 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
+# Meant for Linux users. Debugging only.
+# I used it to force the correct GPU and Wayland backend.
+.env
+
 external
 
 # User-specific files

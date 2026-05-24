@@ -8,12 +8,13 @@
             "name": "Launch Client (Debug)",
             "type": "coreclr",
             "request": "launch",
-            "program": "${env:VINTAGE_STORY_DEV}/Vintagestory.exe",
+            "program": "${env:VINTAGE_STORY}/Vintagestory.exe",
             "linux": {
-                "program": "${env:VINTAGE_STORY_DEV}/Vintagestory"
+                "envFile": "${workspaceFolder}/.env",
+                "program": "${env:VINTAGE_STORY}/Vintagestory"
             },
             "osx": {
-                "program": "${env:VINTAGE_STORY_DEV}/Vintagestory"
+                "program": "${env:VINTAGE_STORY}/Vintagestory"
             },
             "preLaunchTask": "build",
             "args": [
@@ -25,7 +26,7 @@
                 "--addOrigin",
                 "${workspaceFolder}/assets",
                 "--dataPath",
-                "${env:VINTAGE_STORY_DEV_DATA}"
+                "${env:VINTAGE_STORY_DATA}"
             ],
             "console": "internalConsole",
             "stopAtEntry": false
@@ -34,12 +35,13 @@
             "name": "Launch Server",
             "type": "coreclr",
             "request": "launch",
-            "program": "${env:VINTAGE_STORY_DEV}/VintagestoryServer.exe",
+            "envFile": "${workspaceFolder}/.env",
+            "program": "${env:VINTAGE_STORY}/VintagestoryServer.exe",
             "linux": {
-                "program": "${env:VINTAGE_STORY_DEV}/VintagestoryServer"
+                "program": "${env:VINTAGE_STORY}/VintagestoryServer"
             },
             "osx": {
-                "program": "${env:VINTAGE_STORY_DEV}/VintagestoryServer"
+                "program": "${env:VINTAGE_STORY}/VintagestoryServer"
             },
             "preLaunchTask": "build",
             "args": [
@@ -49,7 +51,7 @@
                 "--addOrigin",
                 "${workspaceFolder}/assets",
                 "--dataPath",
-                "${env:VINTAGE_STORY_DEV_DATA}"
+                "${env:VINTAGE_STORY_DATA}"
             ],
             "console": "internalConsole",
             "stopAtEntry": false
@@ -59,6 +61,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build (Cake)",
+            "envFile": "${workspaceFolder}/.env",
             "program": "${workspaceFolder}/CakeBuild/bin/Debug/net10.0/CakeBuild.dll",
             "args": [],
             "cwd": "${workspaceFolder}/CakeBuild",
