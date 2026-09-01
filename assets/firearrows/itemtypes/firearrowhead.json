@@ -32,39 +32,18 @@
 		}
 	],
 	"shapeByType": {
-		"*-copper": {
-			"base": "game:item/tool/arrowhead-copper"
+		"*-flint": {
+			"base": "firearrows:tool/head/firearrowhead-stone"
 		},
-		"*-tinbronze": {
-			"base": "game:item/tool/arrowhead-copper"
-		},
-		"*-bismuthbronze": {
-			"base": "game:item/tool/arrowhead-copper"
-		},
-		"*-blackbronze": {
-			"base": "game:item/tool/arrowhead-copper"
-		},
-		"*-gold": {
-			"base": "game:item/tool/arrowhead-copper"
-		},
-		"*-silver": {
-			"base": "game:item/tool/arrowhead-copper"
-		},
-		"*-iron": {
-			"base": "game:item/tool/arrowhead-copper"
-		},
-		"*-steel": {
-			"base": "game:item/tool/arrowhead-copper"
-		},
-		"*-meteoriciron": {
-			"base": "game:item/tool/arrowhead-copper"
+		"@^.*-(iron|meteoriciron)$": {
+			"base": "firearrows:tool/head/firearrowhead-iron"
 		},
 		"*": {
-			"base": "game:item/tool/arrowhead-stone"
+			"base": "firearrows:tool/head/firearrowhead-copper"
 		}
 	},
 	"texturesByType": {
-		"firearrowhead-flint": {
+		"*-flint": {
 			"material": {
 				"base": "game:block/stone/{material}"
 			}
@@ -108,7 +87,7 @@
 			}
 		},
 		"groundStorageTransformByType": {
-			"@*-(flint|obsidian)": {
+			"*-flint": {
 				"translation": {
 					"x": 0,
 					"y": -0.025,
@@ -185,39 +164,26 @@
 	"guiTransformByType": {
 		"firearrowhead-flint": {
 			"translation": {
-				"x": 0,
+				"x": -2,
 				"y": 2,
 				"z": -100
 			},
 			"rotation": {
 				"x": -56,
-				"y": 32,
-				"z": 0
+				"y": 30,
+				"z": 1
 			},
 			"origin": {
 				"x": 0.81,
 				"y": 0.76,
 				"z": 0.09
 			},
-			"scale": 4.5
+			"scale": 6
 		},
 		"*": {
-			"translation": {
-				"x": 0,
-				"y": 0,
-				"z": 0
-			},
-			"rotation": {
-				"x": -55,
-				"y": 27,
-				"z": 0
-			},
-			"origin": {
-				"x": 0.54,
-				"y": 0.06,
-				"z": 0.48
-			},
-			"scale": 4.2
+			"rotation": { "x": -63, "y": 27, "z": 0 },
+			"origin": { "x": 0.54, "y": 0.06, "z": 0.48 },
+			"scale": 5
 		}
 	},
 	"tpHandTransform": {

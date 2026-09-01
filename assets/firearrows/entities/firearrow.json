@@ -119,10 +119,21 @@
 		"size": 0.75,
 		"renderer": "Shape",
 		"shapeByType": {
+			"*-flint-*": { "base": "firearrows:entity/nonliving/firearrow-stone-{state}" },
 			"*-lit": { "base": "firearrows:entity/nonliving/firearrow-lit" },
 			"*": { "base": "firearrows:entity/nonliving/firearrow" }
 		},
 		"texturesByType": {
+			"*-flint-extinct": {
+				"fill": {
+					"base": "game:block/hay/normal-top"
+				}
+			},
+			"*-flint-lit": {
+				"fill": {
+					"base": "game:block/fire-red"
+				}
+			},
 			"*-lit": {
 				"material": {
 					"base": "firearrows:materials/flammable-lit"

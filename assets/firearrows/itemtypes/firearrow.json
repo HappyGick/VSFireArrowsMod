@@ -131,18 +131,40 @@
 	"maxstacksize": 64,
 	"storageFlags": 513,
 	"shapeByType": {
-		"*-lit": { "base": "firearrows:tool/firearrow-lit" },
-		"*": { "base": "firearrows:tool/firearrow" }
+		"@^.*-(flint|crude)-.*$": { "base": "firearrows:tool/firearrow-{material}-{state}" },
+		"@^.*-(iron|meteoriciron)-.*$": { "base": "firearrows:tool/firearrow-iron-{state}" },
+		"*": { "base": "firearrows:tool/firearrow-copper-{state}" }
 	},
     "texturesByType": {
+		"@^.*-(flint|crude)-lit$": {
+			"fill": {
+				"base": "game:block/fire-red"
+			}
+		},
+		"@^.*-(flint|crude)-extinct$": {
+			"fill": {
+				"base": "game:block/hay/normal-top"
+			}
+		},
 		"*-lit": {
 			"material": {
-				"base": "firearrows:materials/flammable-lit"
+				"base": "game:block/metal/ingot/{material}"
+			},
+			"fill": {
+				"base": "game:block/fire-orange"
+			}
+		},
+		"*-extinct": {
+			"material": {
+				"base": "game:block/metal/ingot/{material}"
+			},
+			"fill": {
+				"base": "game:block/coal/orecoalmix"
 			}
 		},
 		"*": {
 			"material": {
-				"base": "game:block/hay/normal-top"
+				"base": "game:block/metal/ingot/{material}"
 			}
 		}
     },
@@ -165,7 +187,7 @@
 	"creativeinventory": { "general": ["*"], "items": ["*"], "tools": ["*"] },
 	"guiTransform": {
 		"translation": { "x": 1, "y": 2, "z": 0 },
-		"rotation": { "x": 22, "y": 15, "z": 142 },
+		"rotation": { "x": 22, "y": -4, "z": 142 },
 		"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
 		"scale": 1.45
 	},
