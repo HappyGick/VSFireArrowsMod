@@ -133,6 +133,7 @@
 	"shapeByType": {
 		"@^.*-(flint|crude)-.*$": { "base": "firearrows:tool/firearrow-{material}-{state}" },
 		"@^.*-(iron|meteoriciron)-.*$": { "base": "firearrows:tool/firearrow-iron-{state}" },
+		"*-steel-*": { "base": "firearrows:tool/firearrow-steel-{state}" },
 		"*": { "base": "firearrows:tool/firearrow-copper-{state}" }
 	},
     "texturesByType": {

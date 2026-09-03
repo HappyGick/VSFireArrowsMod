@@ -38,6 +38,9 @@
 		"@^.*-(iron|meteoriciron)$": {
 			"base": "firearrows:tool/head/firearrowhead-iron"
 		},
+		"*-steel": {
+			"base": "firearrows:tool/head/firearrowhead-steel"
+		},
 		"*": {
 			"base": "firearrows:tool/head/firearrowhead-copper"
 		}

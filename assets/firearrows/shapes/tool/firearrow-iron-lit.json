@@ -34,7 +34,7 @@
     "feather2": "game:item/tool/feather",
     "handle": "game:item/tool/handle",
     "string": "game:item/resource/string",
-    "fill": "game:block/coal/orecoalmix"
+    "fill": "game:block/fire-orange"
   },
   "elements": [
     {
