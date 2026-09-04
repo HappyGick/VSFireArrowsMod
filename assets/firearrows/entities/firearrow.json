@@ -28,8 +28,8 @@
 		{
 			"code": "state",
 			"states": [
-				"lit",
 				"extinct",
+				"lit",
 				"empty"
 			]
 		}
@@ -119,29 +119,41 @@
 		"size": 0.75,
 		"renderer": "Shape",
 		"shapeByType": {
-			"*-flint-*": { "base": "firearrows:entity/nonliving/firearrow-stone-{state}" },
-			"*-lit": { "base": "firearrows:entity/nonliving/firearrow-lit" },
-			"*": { "base": "firearrows:entity/nonliving/firearrow" }
+			"@^.*-(flint|crude)-.*$": { "base": "firearrows:entity/nonliving/firearrow-{material}-{state}" },
+			"@^.*-(iron|meteoriciron)-.*$": { "base": "firearrows:entity/nonliving/firearrow-iron-{state}" },
+			"*-steel-*": { "base": "firearrows:entity/nonliving/firearrow-steel-{state}" },
+			"*": { "base": "firearrows:entity/nonliving/firearrow-copper-{state}" }
 		},
 		"texturesByType": {
-			"*-flint-extinct": {
-				"fill": {
-					"base": "game:block/hay/normal-top"
-				}
-			},
-			"*-flint-lit": {
+			"@^.*-(flint|crude)-lit$": {
 				"fill": {
 					"base": "game:block/fire-red"
 				}
 			},
+			"@^.*-(flint|crude)-extinct$": {
+				"fill": {
+					"base": "game:block/hay/normal-top"
+				}
+			},
 			"*-lit": {
 				"material": {
-					"base": "firearrows:materials/flammable-lit"
+					"base": "game:block/metal/ingot/{material}"
+				},
+				"fill": {
+					"base": "game:block/fire-orange"
+				}
+			},
+			"*-extinct": {
+				"material": {
+					"base": "game:block/metal/ingot/{material}"
+				},
+				"fill": {
+					"base": "game:block/coal/orecoalmix"
 				}
 			},
 			"*": {
 				"material": {
-					"base": "game:block/hay/normal-top"
+					"base": "game:block/metal/ingot/{material}"
 				}
 			}
 		},
