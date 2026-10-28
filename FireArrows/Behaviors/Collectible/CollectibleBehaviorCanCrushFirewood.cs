@@ -59,7 +59,7 @@ public class CollectibleBehaviorCanCrushFirewood : CollectibleBehavior
             if (secondsUsed >= 1.75f)
             {
                 var item = world.GetItem(new AssetLocation("firearrows:crushedfirewood"));
-                var newStack = new ItemStack(item);
+                var newStack = new ItemStack(item, 4);
                 leftHandSlot.TakeOut(1);
                 if (!byEntity.TryGiveItemStack(newStack))
                 {

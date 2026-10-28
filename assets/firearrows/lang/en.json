@@ -39,6 +39,7 @@
 	"item-arrow-firearrow-steel-empty": "Steel fire arrow (empty)",
 
 	"item-crushedfirewood": "Crushed firewood",
+	"itemdesc-crushedfirewood": "Fuel for fire arrows. Obtained by crushing firewood with an <a href=\"handbook://gamemechanicinfo-stonelayers\">igneous stone</a>.",
 	"item-reinforcedstick": "Reinforced stick",
 	"itemdesc-reinforcedstick": "A stick capable of resisting a lot of heat. Can only be used to craft steel fire arrows.",
 
