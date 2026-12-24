@@ -76,52 +76,33 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
         }
 
         if (Swimming && Code.EndVariant() == "lit" && World.Side == EnumAppSide.Server)
-        {
-            LightHsv = [];
-            ParticleProperties = [];
+        {   
             if (Properties.Variant["material"] != "crude")
             {
-                AssetLocation newCode = this.CodeWithVariantEntity("state", "empty");
-                var type = World.GetEntityType(newCode);
-                if (type == null)
-                {
-                    newCode = this.CodeWithVariantEntity("state", "extinct");
-                    type = World.GetEntityType(newCode);
-                }
-                
-                Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
-                var entityarrow = newEntity as IProjectile;
-
-                var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "empty");
-                var item = World.GetItem(assetLoc);
-                if (item == null)
-                {
-                    assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "extinct");
-                    item = World.GetItem(assetLoc);
-                }
-                var stack = new ItemStack(item, ProjectileStack.StackSize);
-
-                entityarrow.FiredBy = FiredBy;
-                entityarrow.Damage = Damage;
-                entityarrow.DamageTier = DamageTier;
-                entityarrow.ProjectileStack = stack;
-                entityarrow.DropOnImpactChance = DropOnImpactChance;
-                entityarrow.IgnoreInvFrames = IgnoreInvFrames;
-                entityarrow.WeaponStack = stack;
-                entityarrow.DamageStackOnImpact = DamageStackOnImpact;
-                entityarrow.Weight = Weight;
-                
-                newEntity.Pos.SetFrom(Pos);
-                newEntity.World = World;
-                entityarrow.PreInitialize();
-
-                newEntity.Attributes = Attributes.Clone();
-                World.SpawnEntity(newEntity);
+                this.SpawnUnlitVariant();
             }
-            
             Api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), Pos.X + 0.5, Pos.InternalY + 0.75, Pos.Z + 0.5, null, false, 16);
-            Die();
+            Die(EnumDespawnReason.Removed);
         }
+    }
+
+    public override void Die(EnumDespawnReason reason = EnumDespawnReason.Death, DamageSource damageSourceForDeath = null)
+    {
+        LightHsv = [];
+        ParticleProperties = [];
+        EnumDespawnReason newReason = reason;
+        
+        if (reason == EnumDespawnReason.Expire)
+        {
+            newReason = EnumDespawnReason.Combusted;
+        }
+
+        if (newReason == EnumDespawnReason.Combusted)
+        {
+            this.SpawnEmptyVariant();
+        }
+        
+        base.Die(newReason, damageSourceForDeath);
     }
 
     protected override void ImpactOnEntity(Entity target)
@@ -152,6 +133,84 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
         EntityHit = true;
         msCollide = World.ElapsedMilliseconds;
         Pos.Motion.Set(0, 0, 0);
+    }
+
+    private void SpawnEmptyVariant()
+    {
+        AssetLocation newCode = this.CodeWithVariantEntity("state", "empty");
+        var type = World.GetEntityType(newCode);
+        if (type == null)
+        {
+            return;
+        }
+        
+        Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
+        var entityarrow = newEntity as IProjectile;
+
+        var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "empty");
+        var item = World.GetItem(assetLoc);
+        if (item == null)
+        {
+            return;
+        }
+        var stack = new ItemStack(item, ProjectileStack.StackSize);
+
+        entityarrow.FiredBy = FiredBy;
+        entityarrow.Damage = Damage;
+        entityarrow.DamageTier = DamageTier;
+        entityarrow.ProjectileStack = stack;
+        entityarrow.DropOnImpactChance = DropOnImpactChance;
+        entityarrow.IgnoreInvFrames = IgnoreInvFrames;
+        entityarrow.WeaponStack = stack;
+        entityarrow.DamageStackOnImpact = DamageStackOnImpact;
+        entityarrow.Weight = Weight;
+        
+        newEntity.Pos.SetFrom(Pos);
+        newEntity.World = World;
+        entityarrow.PreInitialize();
+
+        newEntity.Attributes = Attributes.Clone();
+        World.SpawnEntity(newEntity);
+    }
+
+    private void SpawnUnlitVariant()
+    {
+        AssetLocation newCode = this.CodeWithVariantEntity("state", "empty");
+        var type = World.GetEntityType(newCode);
+        if (type == null)
+        {
+            newCode = this.CodeWithVariantEntity("state", "extinct");
+            type = World.GetEntityType(newCode);
+        }
+        
+        Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
+        var entityarrow = newEntity as IProjectile;
+
+        var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "empty");
+        var item = World.GetItem(assetLoc);
+        if (item == null)
+        {
+            assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "extinct");
+            item = World.GetItem(assetLoc);
+        }
+        var stack = new ItemStack(item, ProjectileStack.StackSize);
+
+        entityarrow.FiredBy = FiredBy;
+        entityarrow.Damage = Damage;
+        entityarrow.DamageTier = DamageTier;
+        entityarrow.ProjectileStack = stack;
+        entityarrow.DropOnImpactChance = DropOnImpactChance;
+        entityarrow.IgnoreInvFrames = IgnoreInvFrames;
+        entityarrow.WeaponStack = stack;
+        entityarrow.DamageStackOnImpact = DamageStackOnImpact;
+        entityarrow.Weight = Weight;
+        
+        newEntity.Pos.SetFrom(Pos);
+        newEntity.World = World;
+        entityarrow.PreInitialize();
+
+        newEntity.Attributes = Attributes.Clone();
+        World.SpawnEntity(newEntity);
     }
 
     private void LoadArrowProperties()

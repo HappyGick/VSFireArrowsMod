@@ -8,11 +8,6 @@ using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
-// This adds the necessary functionality to render particles for non-Block items
-// when they're on the ground. Very ooga booga caveman to do a Postfix, but
-// I'm too lazy and too busy to go ahead and understand IL. I barely know what I'm
-// doing already.
-
 [HarmonyPatch(typeof(ItemBow), "OnHeldInteractStop")]
 public class BowAppliesArrowStatModifiersPatch
 {
