@@ -7,8 +7,8 @@
         "HappyGick"
     ],
     "description": "Adds Fire Arrows for lighting your caves",
-    "version": "0.2.0-dev.2",
+    "version": "0.2.0",
     "dependencies": {
-        "game": "1.22.0-rc.1"
+        "game": "1.22.0"
     }
 }
