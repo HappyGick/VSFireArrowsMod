@@ -1,17 +1,42 @@
 {
-	"code": "arrow-firearrow",
+	"code": "arrow",
 	"classByType": {
 		"*-lit": "firearrows.arrow-firearrow-entity",
-		"*-extinct": "EntityProjectile"
+		"*": "firearrows.arrow-break-on-block-collide"
 	},
 	"variantGroups": [
 		{
+			"code": "type",
+			"states": [
+				"firearrow"
+			]
+		},
+		{
+			"code": "material",
+			"states": [
+				"crude",
+				"flint",
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
+		{
 			"code": "state",
 			"states": [
+				"extinct",
 				"lit",
-				"extinct"
+				"empty"
 			]
 		}
+	],
+	"skipVariants": [
+		"arrow-firearrow-crude-empty",
+		"arrow-firearrow-flint-empty"
 	],
 	"tags": [
 		"inanimate",
@@ -20,8 +45,11 @@
 	"attributes": {
 		"isProjectile": true,
 		"lightHsvByType": {
-			"*-extinct": [0, 0, 0],
-			"*-lit": [4, 4, 14]
+			"*-crude-lit": [4, 4, 6],
+			"*-flint-lit": [4, 4, 8],
+			"*-steel-lit": [4, 4, 14],
+			"*-lit": [4, 4, 12],
+			"*": [0, 0, 0]
 		},
 		"particlePropertiesByType": {
 			"*-lit": [
@@ -79,7 +107,7 @@
 					"windAffectednes": 0.5
 				}
 			],
-			"*-extinct": []
+			"*": []
 		}
 	},
 	"hitboxSize": {
@@ -91,18 +119,41 @@
 		"size": 0.75,
 		"renderer": "Shape",
 		"shapeByType": {
-			"*-extinct": { "base": "firearrows:entity/nonliving/firearrow" },
-			"*-lit": { "base": "firearrows:entity/nonliving/firearrow-lit" }
+			"@^.*-(flint|crude)-.*$": { "base": "firearrows:entity/nonliving/firearrow-{material}-{state}" },
+			"@^.*-(iron|meteoriciron)-.*$": { "base": "firearrows:entity/nonliving/firearrow-iron-{state}" },
+			"*-steel-*": { "base": "firearrows:entity/nonliving/firearrow-steel-{state}" },
+			"*": { "base": "firearrows:entity/nonliving/firearrow-copper-{state}" }
 		},
 		"texturesByType": {
-			"*-extinct": {
-				"material": {
+			"@^.*-(flint|crude)-lit$": {
+				"fill": {
+					"base": "game:block/fire-red"
+				}
+			},
+			"@^.*-(flint|crude)-extinct$": {
+				"fill": {
 					"base": "game:block/hay/normal-top"
 				}
 			},
 			"*-lit": {
 				"material": {
-					"base": "firearrows:materials/flammable-lit"
+					"base": "game:block/metal/ingot/{material}"
+				},
+				"fill": {
+					"base": "game:block/fire-orange"
+				}
+			},
+			"*-extinct": {
+				"material": {
+					"base": "game:block/metal/ingot/{material}"
+				},
+				"fill": {
+					"base": "game:block/coal/orecoalmix"
+				}
+			},
+			"*": {
+				"material": {
+					"base": "game:block/metal/ingot/{material}"
 				}
 			}
 		},
@@ -125,13 +176,6 @@
 				"groundDragFactor": 1,
 				"airDragFactor": 0.25,
 				"gravityFactor": 1.15
-			},
-			{
-				"code": "despawn",
-				"minSecondsByType": {
-					"*-lit": 60,
-					"*-extinct": 300
-				}
 			},
 			{
 				"code": "entitystatetags"

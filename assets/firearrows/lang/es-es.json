@@ -1,0 +1,68 @@
+{
+	"item-firearrowhead-flint": "Punta de flecha de fuego de pedernal",
+	"item-firearrowhead-copper": "Punta de flecha de fuego de cobre",
+	"item-firearrowhead-tinbronze": "Punta de flecha de fuego de bronce estañado",
+	"item-firearrowhead-bismuthbronze": "Punta de flecha de fuego de bronce de bismuto",
+	"item-firearrowhead-blackbronze": "Punta de flecha de fuego de bronce negro",
+	"item-firearrowhead-iron": "Punta de flecha de fuego de hierro",
+	"item-firearrowhead-meteoriciron": "Punta de flecha de fuego de hierro meteórico",
+	"item-firearrowhead-steel": "Punta de flecha de fuego de acero",
+	
+	"item-arrow-firearrow-crude-lit": "Flecha de fuego tosca",
+	"item-arrow-firearrow-flint-lit": "Flecha de fuego de pedernal",
+	"item-arrow-firearrow-copper-lit": "Flecha de fuego de cobre",
+	"item-arrow-firearrow-tinbronze-lit": "Flecha de fuego de bronce estañado",
+	"item-arrow-firearrow-bismuthbronze-lit": "Flecha de fuego de bronce de bismuto",
+	"item-arrow-firearrow-blackbronze-lit": "Flecha de fuego de bronce negro",
+	"item-arrow-firearrow-iron-lit": "Flecha de fuego de hierro",
+	"item-arrow-firearrow-meteoriciron-lit": "Flecha de fuego de hierro meteórico",
+	"item-arrow-firearrow-steel-lit": "Flecha de fuego de acero",
+
+	"item-arrow-firearrow-crude-extinct": "Flecha de fuego tosca (apagada)",
+	"item-arrow-firearrow-flint-extinct": "Flecha de fuego de pedernal (apagada)",
+	"item-arrow-firearrow-copper-extinct": "Flecha de fuego de cobre (apagada)",
+	"item-arrow-firearrow-tinbronze-extinct": "Flecha de fuego de bronce estañado (apagada)",
+	"item-arrow-firearrow-bismuthbronze-extinct": "Flecha de fuego de bronce de bismuto (apagada)",
+	"item-arrow-firearrow-blackbronze-extinct": "Flecha de fuego de bronce negro (apagada)",
+	"item-arrow-firearrow-iron-extinct": "Flecha de fuego de hierro (apagada)",
+	"item-arrow-firearrow-meteoriciron-extinct": "Flecha de fuego de hierro meteórico (apagada)",
+	"item-arrow-firearrow-steel-extinct": "Flecha de fuego de acero (apagada)",
+
+	"item-arrow-firearrow-copper-empty": "Flecha de fuego de cobre (vacía)",
+	"item-arrow-firearrow-tinbronze-empty": "Flecha de fuego de bronce al estaño (vacía)",
+	"item-arrow-firearrow-bismuthbronze-empty": "Flecha de fuego de bronce al bismuto (vacía)",
+	"item-arrow-firearrow-blackbronze-empty": "Flecha de fuego de bronce negro (vacía)",
+	"item-arrow-firearrow-iron-empty": "Flecha de fuego de hierro (vacía)",
+	"item-arrow-firearrow-meteoriciron-empty": "Flecha de fuego de hierro meteórico (vacía)",
+	"item-arrow-firearrow-steel-empty": "Flecha de fuego de acero (vacía)",
+
+	"item-crushedfirewood": "Leña machacada",
+	"itemdesc-crushedfirewood": "Combustible para flechas de fuego. Obtenida machacando leña con una <a href=\"handbook://gamemechanicinfo-stonelayers\">piedra ígnea</a>.",
+	"item-reinforcedstick": "Palo reforzado",
+	"itemdesc-reinforcedstick": "Palo que puede resistir mucho calor. Sólo se puede usar para fabricar flechas de fuego de acero.",
+
+
+	"item-firearrow-flavortext": "<font color=\"#99c9f9\"><i>Debido a su peso y falta de filo, puede no ser muy útil en combate. Sin embargo, su llama es muy brillante, así que sirve para traer luz a la oscuridad.</i></font>",
+	"item-firearrow-instructions": "Debe ser encendida para que provea luz. Sostén una antorcha en tu mano izquierda, la flecha en tu mano derecha, y luego mantén presionado el click derecho.<br>También se puede encender de la misma manera que las antorchas.",
+	"item-firearrow-empty-instructions": "Necesita combustible. Llénala con combustible válido (detalles en el manual). El combustible definirá algunos de sus atributos.",
+	"item-firearrow-resin": "<font color=\"lightgreen\">Empapado de resina.</font> +2 nivel de luz, +10% más afectada por gravedad",
+	"item-firearrow-duration": "Durará {0} segundos una vez lanzada",
+	"item-firearrow-unlit-duration": "Durará {0} segundos una vez lanzada, si se enciende",
+	"item-firearrow-ignitechance": "{0}% probabilidad de inmolar a los enemigos",
+	"item-firearrow-ignitechance-unlit": "{0}% probabilidad de inmolar a los enemigos, si se enciende",
+	"item-firearrow-ignitechance-bonus": "<font color=\"lightgreen\">{0}</font>% probabilidad de inmolar a los enemigos",
+	"item-firearrow-ignitechance-bonus-unlit": "<font color=\"lightgreen\">{0}</font>% probabilidad de inmolar a los enemigos, si se enciende",
+	"item-firearrow-hotbarhelp": "Encender",
+
+	"firearrows:introduction-title": "Fire Arrows - 00 Introducción",
+	"firearrows:introduction-text": "<strong>Bienvenido/a a Fire Arrows!</strong><br><br>Este mod está enfocado en un solo objeto/mecánica, destinado a ser usado en áreas oscuras. ¡Dile adiós a lanzar antorchas en las cuevas! Además, ¡ahora puedes cazar en la oscuridad! Sin embargo, estas flechas no son buenas para el combate, porque son pesadas (entre otras cosas), y comparadas con sus contrapartes tradicionales, han sido intencionalmente debilitadas.<br><br><strong>Primeros pasos</strong><br>Primero, cual flechas regulares, necesitarás fabricar <a href=\"handbooksearch://fire arrow head\">puntas de flecha de fuego</a>. Hay muchos tipos, las primeras que puedes fabricar están hechas de pedernal. Luego, puedes usarlas para fabricar <a href=\"handbooksearch://fire arrow (unlit)\">flechas de fuego</a>. Si elegiste una clase con el atributo Arquero (sería el Cazador en el juego base), ¡podrás empezar inmediatamente, sin gallinas! Sólo fabrica una <a href=\"handbook://item-firearrows:arrow-firearrow-crude-extinct\">flecha de fuego tosca/a>.<br><br>Cuando tengas una flecha de fuego, préndela en fuego. Sostén una antorcha en tu mano secundaria, luego sostén la(s) flecha(s) en tu mano principal, y mantén presionado el click derecho. Se encenderán una por una. <i>Consejo: también puedes encenderlas con los mismos métodos con los que encenderías una antorcha, exceptuando el encendedor.</i><br><br>¡Cada nivel de flecha de fuego tiene sus propias características! Los exploraremos en <a href=\"handbook://firearrows:tiers\">esta guía</a>. Por ahora, ve a la <a href=\"handbook://firearrows:crafting\">guía de fabricación.</a>.<br><br>Por favor recuerda no enjuagarlas con agua.",
+
+	"firearrows:crafting-title": "Fire Arrows - 01 Guía de fabricación",
+	"firearrows:crafting-text": "Para fabricar flechas de fuego, necesitarás unos cuantos materiales aparte de los materiales normales para flechas, a menos que hagas flechas toscas. También comenzaremos con una definición importante antes de listar los materiales.<br><br><strong>Llenar</strong><br>Este es el acto de tomar un \"relleno\" y usarlo para llenar otro objeto específico. Se hace teniendo ambos objetos en el inventario, luego agarra el relleno, y haz click izquierdo sobre el objeto a ser llenado con el relleno como tu cursor, como si estuvieras reparando ropa con un <a href=\"handbook://item-sewingkit\">kit de costura</a>. Ten en cuenta que esto <strong>no se puede deshacer.</strong> <br><br><strong>Leña machacada</strong><br>Será tu combustible habitual hasta que consigas carboncillo en polvo, y es un ingrediente necesario para las flechas de fuego de pedernal. Puedes hacerlo sosteniendo una <a href=\"handbook://gamemechanicinfo-stonelayers\">piedra ígnea</a> en tu mano principal mientras sostienes leña en tu mano secundaria, luego mantén presionado click derecho. 1 de leña te dará 4 de leña machacada.<br><br><strong>Carboncillo en polvo</strong><br>Preferirás usar esto cuando tengas flechas de fuego de metal. Hasta entonces no es muy útil en este mod.<br><br><strong>Polvo explosivo</strong><br>Será tu combustible en el juego tardío.<br><br><strong>Resina</strong><br>Resina normal que se consigue en algunos árboles.<br><br><strong>Puntas de flecha de fuego</strong><br>Claro. Hazlas tallando o forjando.<br><br>Ahora, hablemos de <a href=\"handbook://firearrows:tiers\">niveles.</a>",
+
+	"firearrows:fuels-title": "Fire Arrows - 03 Guía de combustible",
+	"firearrows:fuels-text": "En el nivel metal, el combustible empieza a importar. Las flechas de fuego se pueden llenar con diferentes tipos de combustible, lo cual define la duración y cualquier bufo que reciban. El primer combustible con el que la llenes determina la duración de la flecha, aunque puedes aumentarla agregando más combustible (Consejo: ¡aumenta infinitamente!). Requerirás 1 unidad de combustible por cada flecha que llenes. Ahora describiré los combustibles disponibles.<br><br><strong>Leña machacada</strong><br>Este es el primer combustible al que tendrás acceso, y también el más barato. Lo creas sosteniendo leña en tu mano secundaria y una <a href=\"handbook://gamemechanicinfo-stonelayers\">piedra ígnea</a> en tu mano principal, luego manteniendo presionado click derecho. Obtienes 4 de Leña machacada por unidad de leña.<br>Estadísticas:<br>- Duración base: 20 segundos<br>- Duración adicional: 10%<br><br><strong>Carboncillo en polvo</strong><br>Estadísticas:<br>- Duración base: 40 segundos<br>- Duración adicional: 16%<br><br><strong>Polvo explosivo</strong><br>Hazla si tienes los recursos, supongo. Tiene de especial que no se puede usar para combustible una vez que la flecha ya tenga combustible.<br>Estadísticas:<br>- Duración base: 40 segundos<br>- Duración adicional: N/A<br>- +2 nivel de luz<br>- +50% probabilidad de prender entidades en fuego<br><br><strong>Resina</strong><br>Sólo se puede usar una vez como bonificación después de que la flecha tenga combustible.<br>Estadísticas:<br>- Duración base: N/A<br>- Duración adicional: N/A<br>- +2 nivel de luz<br>- +10% más afectada por gravedad",
+	
+	"firearrows:tiers-title": "Fire Arrows - 02 Niveles de flechas",
+	"firearrows:tiers-text": "<strong>Nivel piedra</strong><br>En este nivel: <a href=\"handbook://item-firearrows:arrow-firearrow-crude-extinct\">Flecha de fuego tosca</a>, <a href=\"handbook://item-firearrows:arrow-firearrow-flint-extinct\">Flecha de fuego de pedernal</a><br>No requieren trato especial. Sólo son flechas debilitadas que puedes prender en fuego de la manera que se explicó en la introducción. Fabrícalas en la cuadrícula de fabricación y están listas para usarse. <strong>Sin embargo,</strong> las flechas de fuego de pedernal, si aún no están encendidas, se pueden aumentar <a href=\"handbook://firearrows:introduction\">llenándolas</a> con resina, lo cual hará que den 2 niveles de luz adicionales.<br><br><strong>Nivel metal</strong><br>En este nivel: <a href=\"handbook://item-firearrows:arrow-firearrow-copper-empty\">Flecha de fuego de cobre</a>, <a href=\"handbooksearch://bronze fire arrow (empty)\">Flecha de fuego de bronce</a>, <a href=\"handbooksearch://iron fire arrow (empty)\">Flecha de fuego de hierro</a><br>Cuando las fabriques, notarás que, como dice su descripción, están \"vacías\", y no podrás encenderlas. Esto es porque estas flechas requieren <a href=\"handbook://firearrows:fuels\">combustible</a>. Rellénalas con un <a href=\"handbook://firearrows:fuels\">combustible</a> válido y se podrán encender. Adicionalmente, a diferencia de sus contrapartes de piedra, las de metal no se destruyen cuando expiran, en su lugar se vacían. Pero, aún se rompen al impactar.<br><br><strong>Nivel metal avanzado</strong><br>En este nivel: <a href=\"handbook://item-firearrows:arrow-firearrow-steel-empty\">Flecha de fuego de acero</a><br>Requieren combustible, como las flechas de nivel metal, y adicionalmente requieren <a href=\"handbook://item-firearrows:reinforcedstick\">palos reforzados</a> para su fabricación. Estas flechas no se rompen."
+}

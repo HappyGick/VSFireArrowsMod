@@ -1,0 +1,54 @@
+{
+  "code": "reinforcedstick",
+  "shape": {
+    "base": "firearrows:item/reinforcedstick"
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ]
+  },
+  "maxstacksize": 64,
+  "storageFlags": 257,
+  "materialDensity": 450,
+  "attackRange": 2.5,
+  "guiTransform": {
+    "translation": { "x": -1, "y": 0, "z": 0 },
+		"rotation": { "x": -53, "y": 84, "z": -15 },
+		"origin": { "x": 0.58, "y": 0.15, "z": 0.44 },
+		"scale": 1.77
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.05, "y": 0.1, "z": -0.87 },
+		"rotation": { "x": 0, "y": -45, "z": 0 },
+		"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+		"scale": 0.57
+  },
+  "tpOffHandTransform": {
+		"translation": { "x": -1.05, "y": 0.1, "z": -0.87 },
+		"rotation": { "x": 0, "y": -45, "z": 0 },
+		"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+		"scale": 0.57
+	},
+  "groundTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 5
+  }
+}

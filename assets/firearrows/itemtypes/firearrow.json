@@ -1,39 +1,175 @@
 {
-	"code": "arrow-firearrow",
+	"code": "arrow",
 	"class": "firearrows.arrow-firearrow",
 	"variantGroups": [
+		{
+			"code": "type",
+			"states": [
+				"firearrow"
+			]
+		},
+		{
+			"code": "material",
+			"states": [
+				"crude",
+				"flint",
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
 		{
 			"code": "state",
 			"states": [
 				"extinct",
-				"lit"
+				"lit",
+				"empty"
 			]
 		}
 	],
-	"behaviors": [],
+	"skipVariants": [
+		"arrow-firearrow-crude-empty",
+		"arrow-firearrow-flint-empty"
+	],
+	"behaviorsByType": {
+		"*-crude-*": [],
+		"*-flint-extinct": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					]
+				}
+			}
+		],
+		"*-flint-lit": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					],
+					"canApply": false
+				}
+			}
+		],
+		"*-empty": [
+			{
+				"name": "firearrows.fuelfillable",
+				"properties": {
+					"tags": [
+						"firearrowfuel"
+					],
+					"baseFuelTags": [
+						"firearrowbasefuel"
+					],
+					"filledVariant": {
+						"type": "state",
+						"name": "extinct"
+					}
+				}
+			}
+		],
+		"*-extinct": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					]
+				}
+			},
+			{
+				"name": "firearrows.fuelfillable",
+				"properties": {
+					"tags": [
+						"firearrowfuel"
+					],
+					"baseFuelTags": [
+						"firearrowbasefuel"
+					],
+					"filledVariant": {
+						"type": "state",
+						"name": "extinct"
+					}
+				}
+			}
+		],
+		"*-lit": [
+			{
+				"name": "firearrows.resindousable",
+				"properties": {
+					"tags": [
+						"firearrowresin"
+					],
+					"canApply": false
+				}
+			},
+			{
+				"name": "firearrows.fuelfillable",
+				"properties": {
+					"tags": [
+						"firearrowfuel"
+					],
+					"baseFuelTags": [
+						"firearrowbasefuel"
+					],
+					"filledVariant": {
+						"type": "state",
+						"name": "extinct"
+					},
+					"canApply": false
+				}
+			}
+		]
+	},
 	"maxstacksize": 64,
 	"storageFlags": 513,
 	"shapeByType": {
-		"*-extinct": { "base": "firearrows:tool/firearrow" },
-		"*-lit": { "base": "firearrows:tool/firearrow-lit" }
+		"@^.*-(flint|crude)-.*$": { "base": "firearrows:tool/firearrow-{material}-{state}" },
+		"@^.*-(iron|meteoriciron)-.*$": { "base": "firearrows:tool/firearrow-iron-{state}" },
+		"*-steel-*": { "base": "firearrows:tool/firearrow-steel-{state}" },
+		"*": { "base": "firearrows:tool/firearrow-copper-{state}" }
 	},
     "texturesByType": {
-		"*-extinct": {
-			"material": {
+		"@^.*-(flint|crude)-lit$": {
+			"fill": {
+				"base": "game:block/fire-red"
+			}
+		},
+		"@^.*-(flint|crude)-extinct$": {
+			"fill": {
 				"base": "game:block/hay/normal-top"
 			}
 		},
 		"*-lit": {
 			"material": {
-				"base": "firearrows:materials/flammable-lit"
+				"base": "game:block/metal/ingot/{material}"
+			},
+			"fill": {
+				"base": "game:block/fire-orange"
+			}
+		},
+		"*-extinct": {
+			"material": {
+				"base": "game:block/metal/ingot/{material}"
+			},
+			"fill": {
+				"base": "game:block/coal/orecoalmix"
+			}
+		},
+		"*": {
+			"material": {
+				"base": "game:block/metal/ingot/{material}"
 			}
 		}
     },
 	"combustiblePropsbyType": {
-		"*-lit": {
-			"burnTemperature": 600,
-			"burnDuration": 8
-		},
 		"*-extinct": {
 			"burnTemperature": 600,
 			"burnDuration": 8,
@@ -41,14 +177,18 @@
 			"meltingDuration": 1,
 			"smeltedRatio": 1,
 			"smeltingType": "convert",
-			"smeltedStack": { "type": "item", "code": "arrow-firearrow-lit" },
+			"smeltedStack": { "type": "item", "code": "arrow-firearrow-{material}-lit" },
 			"requiresContainer": false
+		},
+		"*": {
+			"burnTemperature": 600,
+			"burnDuration": 8
 		}
 	},
 	"creativeinventory": { "general": ["*"], "items": ["*"], "tools": ["*"] },
 	"guiTransform": {
-		"translation": { "x": 1, "y": 2, "z": 0 },
-		"rotation": { "x": 22, "y": 15, "z": 142 },
+		"translation": { "x": 5, "y": 7, "z": 0 },
+		"rotation": { "x": 30, "y": -4, "z": 142 },
 		"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
 		"scale": 1.45
 	},
@@ -125,19 +265,55 @@
 				"windAffectednes": 0.5
 			}
 		],
-		"*-extinct": []
+		"*": []
 	},
 	"lightHsvByType": {
-		"*-lit": [4, 4, 14]
+		"*-crude-lit": [4, 4, 6],
+		"*-flint-lit": [4, 4, 8],
+		"*-steel-lit": [4, 4, 14],
+		"*-lit": [4, 4, 12]
 	},
 	"materialDensity": 600,
 	"attributes": {
-        "arrowEntityCodeByType": {
-			"*-lit": "firearrows:arrow-firearrow-lit",
-			"*-extinct": "firearrows:arrow-firearrow-extinct"
+		"firearrows": {
+			"durationSecondsByType": {
+				"*-crude-*": 10,
+				"*-flint-*": 20
+			},
+			"hasFuelByType": {
+				"*-empty": false,
+				"*": true
+			}
 		},
-		"damage": -0.75,
-		"breakChanceOnImpact": 0.1,
+		"igniteChanceOnImpactByType": {
+			"*-crude-*": 0.0,
+			"*-flint-*": 0.0,
+			"*-steel-*": 0.4,
+			"*": 0.3
+		},
+        "arrowEntityCode": "firearrows:arrow-firearrow-{material}-{state}",
+		"damageByType": {
+			"*-crude-*": -0.9,
+			"*-flint-*": -0.75,
+			"*-copper-*": -0.3,
+			"*-tinbronze-*": 0.0,
+			"*-bismuthbronze-*": 0.0,
+			"*-blackbronze-*": 0.0,
+			"*-iron-*": 0.3,
+			"*-meteoriciron-*": 0.3,
+			"*-steel-*": 1.0
+		},
+		"breakChanceOnImpactByType": {
+			"*-crude-*": 0.4,
+			"*-flint-*": 0.2,
+			"*-copper-*": 0.12,
+			"*-tinbronze-*": 0.1,
+			"*-bismuthbronze-*": 0.1,
+			"*-blackbronze-*": 0.1,
+			"*-iron-*": 0.05,
+			"*-meteoriciron-*": 0.05,
+			"*-steel-*": 0.0
+		},
 		"particlePropertiesByType": {
 			"*-lit": [
 				{
@@ -192,7 +368,7 @@
 					"windAffectednes": 0.5
 				}
 			],
-			"*-extinct": []
+			"*": []
 		},
 		"particleOffsetByType": {
 			"*-lit": {
@@ -203,7 +379,7 @@
 		},
 		"attachableShapeByType": {
 			"*-lit": "firearrows:entity/nonliving/firearrow-lit",
-			"*-extinct": "firearrows:entity/nonliving/firearrow"
+			"*": "firearrows:entity/nonliving/firearrow"
 		},
 		"handbook": {
 			"groupBy": ["arrow-*"]

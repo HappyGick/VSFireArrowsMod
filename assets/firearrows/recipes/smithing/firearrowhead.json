@@ -1,0 +1,32 @@
+{
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "copper",
+      "tinbronze",
+      "bismuthbronze",
+      "blackbronze",
+      "iron",
+      "meteoriciron",
+      "steel"
+    ]
+  },
+  "pattern": [
+    [
+      "##_#__##",
+      "#__##_#_",
+      "________",
+      "#__##_#_",
+      "##_#__##"
+    ]
+  ],
+  "name": "3 fire arrow heads",
+  "code": "firearrowheads-{metal}",
+  "output": {
+    "type": "item",
+    "code": "firearrows:firearrowhead-{metal}",
+    "stacksize": 3
+  }
+}

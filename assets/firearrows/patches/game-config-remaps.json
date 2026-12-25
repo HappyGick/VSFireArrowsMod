@@ -1,0 +1,11 @@
+[
+  {
+    "op": "add",
+    "path": "/firearrows:v0.2.0",
+    "value": [
+      "/iir remapq firearrows:arrow-firearrow-flint-lit firearrows:arrow-firearrow-lit force",
+      "/iir remapq firearrows:arrow-firearrow-flint-extinct firearrows:arrow-firearrow-extinct force"
+    ],
+    "file": "game:config/remaps.json"
+  }
+]

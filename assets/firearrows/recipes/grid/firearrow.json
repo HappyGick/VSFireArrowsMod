@@ -1,35 +1,49 @@
 [
 	{
-		"ingredientPattern": "GH_,_S_,_F_",
+		"ingredientPattern": "GHC,_S_",
 		"ingredients": {
             "G": { "type": "item", "code": "game:drygrass", "quantity": 2 },
-			"H": { "type": "item", "code": "game:arrowhead-flint" },
+			"H": { "type": "item", "code": "firearrows:firearrowhead-flint" },
+			"S": { "type": "item", "code": "game:stick" },
+			"C": { "type": "item", "code": "game:cattailtops" }
+		},
+		"width": 3,
+		"height": 2,
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-crude-extinct", "quantity": 1  },
+		"requiresTrait": "bowyer"
+	},
+	{
+		"ingredientPattern": "GH_,_S_,_F_",
+		"ingredients": {
+            "G": { "type": "item", "code": "firearrows:crushedfirewood" },
+			"H": { "type": "item", "code": "firearrows:firearrowhead-flint" },
 			"S": { "type": "item", "code": "game:stick" },
 			"F": { "type": "item", "code": "game:feather" }
 		},
 		"width": 3,
 		"height": 3,
-		"output": { "type": "item", "code": "firearrows:arrow-firearrow-extinct", "quantity": 1  }
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-flint-extinct", "quantity": 1 }
 	},
 	{
-		"ingredientPattern": "G,A",
+		"ingredientPattern": "H,S,F",
 		"ingredients": {
-			"G": { "type": "item", "code": "game:drygrass", "quantity": 2 },
-			"A": { "type": "item", "code": "game:arrow-flint" }
-		},
-		"width": 1,
-		"height": 2,
-		"output": { "type": "item", "code": "firearrows:arrow-firearrow-extinct", "quantity": 1  }
-	},
-	{
-		"ingredientPattern": "G,C,F",
-		"ingredients": {
-			"G": { "type": "item", "code": "game:drygrass", "quantity": 2 },
-			"C": { "type": "item", "code": "game:arrow-crude" },
+			"H": { "type": "item", "code": "firearrows:firearrowhead-*", "skipVariants": ["flint", "steel"], "name": "material" },
+			"S": { "type": "item", "code": "game:stick" },
 			"F": { "type": "item", "code": "game:feather" }
 		},
 		"width": 1,
 		"height": 3,
-		"output": { "type": "item", "code": "firearrows:arrow-firearrow-extinct", "quantity": 1  }
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-{material}-empty", "quantity": 1 }
+	},
+	{
+		"ingredientPattern": "H,S,F",
+		"ingredients": {
+			"H": { "type": "item", "code": "firearrows:firearrowhead-steel" },
+			"S": { "type": "item", "code": "firearrows:reinforcedstick" },
+			"F": { "type": "item", "code": "game:feather" }
+		},
+		"width": 1,
+		"height": 3,
+		"output": { "type": "item", "code": "firearrows:arrow-firearrow-steel-empty", "quantity": 1 }
 	}
 ]

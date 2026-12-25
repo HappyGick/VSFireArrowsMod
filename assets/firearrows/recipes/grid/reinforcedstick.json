@@ -1,0 +1,13 @@
+[
+    {
+        "ingredientPattern": "_S_,SNS,_S_",
+        "ingredients": {
+            "N": { "type": "item", "code": "game:metalnailsandstrips-steel" },
+            "S": { "type": "item", "code": "game:stick" }
+        },
+        "width": 3,
+        "height": 3,
+        "shapeless": true,
+        "output": { "type": "item", "code": "firearrows:reinforcedstick", "quantity": 4 }
+    }
+]

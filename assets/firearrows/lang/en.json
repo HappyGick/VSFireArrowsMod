@@ -1,7 +1,67 @@
 {
-	"item-arrow-firearrow-lit": "Fire arrow",
-	"item-arrow-firearrow-extinct": "Fire arrow (unlit)",
-	"item-firearrow-flavortext": "Because of its weight and lack of sharpness, it might not be very useful for combat. However, its fire is very bright, so it can bring light to the dark.",
+	"item-firearrowhead-flint": "Flint fire arrow head",
+	"item-firearrowhead-copper": "Copper fire arrow head",
+	"item-firearrowhead-tinbronze": "Tin bronze fire arrow head",
+	"item-firearrowhead-bismuthbronze": "Bismuth bronze fire arrow head",
+	"item-firearrowhead-blackbronze": "Black bronze fire arrow head",
+	"item-firearrowhead-iron": "Iron fire arrow head",
+	"item-firearrowhead-meteoriciron": "Meteoric iron fire arrow head",
+	"item-firearrowhead-steel": "Steel fire arrow head",
+	
+	"item-arrow-firearrow-crude-lit": "Crude fire arrow",
+	"item-arrow-firearrow-flint-lit": "Flint fire arrow",
+	"item-arrow-firearrow-copper-lit": "Copper fire arrow",
+	"item-arrow-firearrow-tinbronze-lit": "Tin bronze fire arrow",
+	"item-arrow-firearrow-bismuthbronze-lit": "Bismuth bronze fire arrow",
+	"item-arrow-firearrow-blackbronze-lit": "Black bronze fire arrow",
+	"item-arrow-firearrow-iron-lit": "Iron fire arrow",
+	"item-arrow-firearrow-meteoriciron-lit": "Meteoric iron fire arrow",
+	"item-arrow-firearrow-steel-lit": "Steel fire arrow",
+
+	"item-arrow-firearrow-crude-extinct": "Crude fire arrow (unlit)",
+	"item-arrow-firearrow-flint-extinct": "Flint fire arrow (unlit)",
+	"item-arrow-firearrow-copper-extinct": "Copper fire arrow (unlit)",
+	"item-arrow-firearrow-tinbronze-extinct": "Tin bronze fire arrow (unlit)",
+	"item-arrow-firearrow-bismuthbronze-extinct": "Bismuth bronze fire arrow (unlit)",
+	"item-arrow-firearrow-blackbronze-extinct": "Black bronze fire arrow (unlit)",
+	"item-arrow-firearrow-iron-extinct": "Iron fire arrow (unlit)",
+	"item-arrow-firearrow-meteoriciron-extinct": "Meteoric iron fire arrow (unlit)",
+	"item-arrow-firearrow-steel-extinct": "Steel fire arrow (unlit)",
+
+	"item-arrow-firearrow-copper-empty": "Copper fire arrow (empty)",
+	"item-arrow-firearrow-tinbronze-empty": "Tin bronze fire arrow (empty)",
+	"item-arrow-firearrow-bismuthbronze-empty": "Bismuth bronze fire arrow (empty)",
+	"item-arrow-firearrow-blackbronze-empty": "Black bronze fire arrow (empty)",
+	"item-arrow-firearrow-iron-empty": "Iron fire arrow (empty)",
+	"item-arrow-firearrow-meteoriciron-empty": "Meteoric iron fire arrow (empty)",
+	"item-arrow-firearrow-steel-empty": "Steel fire arrow (empty)",
+
+	"item-crushedfirewood": "Crushed firewood",
+	"itemdesc-crushedfirewood": "Fuel for fire arrows. Obtained by crushing firewood with an <a href=\"handbook://gamemechanicinfo-stonelayers\">igneous stone</a>.",
+	"item-reinforcedstick": "Reinforced stick",
+	"itemdesc-reinforcedstick": "A stick capable of resisting a lot of heat. Can only be used to craft steel fire arrows.",
+
+	"item-firearrow-flavortext": "<font color=\"#99c9f9\"><i>Because of its weight and lack of sharpness, it might not be very useful for combat. However, its fire is very bright, so it can bring light to the dark.</i></font>",
 	"item-firearrow-instructions": "Must be lit to provide light. Hold a lit torch in your left hand, then hold the arrow in your right hand, then hold right click.<br>Can also be lit the same way torches can.",
-	"item-firearrow-hotbarhelp": "Ignite"
+	"item-firearrow-empty-instructions": "Needs fuel. Fill it with valid fuel (details in the handbook). Fuel will define some of its attributes.",
+	"item-firearrow-resin": "<font color=\"lightgreen\">Doused in resin.</font> +2 light level, +10% more affected by gravity",
+	"item-firearrow-duration": "Will last {0} seconds once shot",
+	"item-firearrow-unlit-duration": "Will last {0} seconds once shot, if lit",
+	"item-firearrow-ignitechance": "{0}% chance of igniting enemies on impact",
+	"item-firearrow-ignitechance-unlit": "{0}% chance of igniting enemies on impact, if lit",
+	"item-firearrow-ignitechance-bonus": "<font color=\"lightgreen\">{0}</font>% chance of igniting enemies on impact",
+	"item-firearrow-ignitechance-bonus-unlit": "<font color=\"lightgreen\">{0}</font>% chance of igniting enemies on impact, if lit",
+	"item-firearrow-hotbarhelp": "Ignite",
+
+	"firearrows:introduction-title": "Fire Arrows - 00 Introduction",
+	"firearrows:introduction-text": "<strong>Welcome to Fire Arrows!</strong><br><br>This is a mod focused around a single item/mechanic, meant for utility in dark areas. Say goodbye to throwing torches in caves! And, what's more, hunting in the dark is now viable! However, these arrows aren't well suited for combat, because they're heavy (among other things), and have been intentionally nerfed compared to their traditional counterparts.<br><br><strong>First steps</strong><br>First, like regular arrows, you'll need to craft <a href=\"handbooksearch://fire arrow head\">fire arrow heads</a>. There are multiple types, the first ones you can craft are made of flint. Then, you can use these to craft <a href=\"handbooksearch://fire arrow (unlit)\">fire arrows</a>. If you've picked a class with the Bowyer trait (this would be the Hunter in vanilla), you will also be able to start right away, without chickens! Just craft a <a href=\"handbook://item-firearrows:arrow-firearrow-crude-extinct\">Crude Fire Arrow</a>.<br><br>Once you have an unlit fire arrow, light it on fire. Hold a torch on your off-hand, then hold the arrow(s) in your main hand, and hold the right mouse button. They'll light one by one. <i>Tip: you can also light them using any of the same methods you use to light torches, except for the firestarter.</i><br><br>Each fire arrow tier has its own characteristics as well! We'll be exploring those in <a href=\"handbook://firearrows:tiers\">this guide</a>. For now, head over to the <a href=\"handbook://firearrows:crafting\">crafting guide</a>.<br><br>Oh, and please remember to not douse these with water.",
+
+	"firearrows:crafting-title": "Fire Arrows - 01 Crafting guide",
+	"firearrows:crafting-text": "For crafting fire arrows, you'll need a few materials first besides typical arrow materials, unless you're crafting crude fire arrows. We'll also start with an important definition before listing the materials.<br><br><strong>Filling</strong><br>This is the act of taking a \"filler\" item and using it to fill another specific item. It is done by having both items in your inventory, then grab the filler, and left click or right click the item to be filled with the filler as your cursor, as if you were repairing a piece of clothing with a <a href=\"handbook://item-sewingkit\">sewing kit</a>. Keep in mind, <strong>this cannot be undone.</strong> <br><br><strong>Crushed firewood</strong><br>This will be a staple fuel for most of your fire arrows until you get charcoal powder, and a necessary ingredient for the flint fire arrows. You can make it by holding an <a href=\"handbook://gamemechanicinfo-stonelayers\">igneous stone</a> in your main hand while holding firewood in your off-hand, and holding right click. 1 firewood will give you 4 crushed firewood.<br><br><strong>Charcoal powder</strong><br>You'll prefer using this once you get metal fire arrows. Until then there's no use for it in this mod.<br><br><strong>Blasting powder</strong><br>This will be your late game fuel.<br><br><strong>Resin</strong><br>Regular resin that you can find on some trees.<br><br><strong>Fire arrow heads</strong><br>Yeah, duh. Make these by knapping or smithing.<br><br>Next, let's talk about <a href=\"handbook://firearrows:tiers\">tiers.</a>",
+
+	"firearrows:fuels-title": "Fire Arrows - 03 Fuel guide",
+	"firearrows:fuels-text": "In the metal tier, fuels start to matter. Fire arrows can be filled with different fuel types, which will define the duration as well as whichever buffs they receive. The first fuel you fill the arrow with determines the base duration of the arrow, though you can increase it by adding more fuel (Tip: it stacks indefinitely!). You'll require 1 piece of fuel for each arrow you fill. Now, I'll describe all the fuels currently available.<br><br><strong>Crushed firewood</strong><br>This one is the first fuel you'll have access to, and also the cheapest. You make it by holding firewood in your off-hand and an <a href=\"handbook://gamemechanicinfo-stonelayers\">igneous stone</a> in your main hand, then holding right click. You get 4 Crushed firewood per piece of firewood.<br>Stats:<br>- Base duration: 20 seconds<br>- Additional duration: 10%<br><br><strong>Charcoal powder</strong><br>Stats:<br>- Base duration: 40 seconds<br>- Additional duration: 16%<br><br><strong>Blasting powder</strong><br>Make it if you're rich enough I guess. It is special in that it cannot be used to fuel a fire arrow once other fuel has already been added to it.<br>Stats:<br>- Base duration: 40 seconds<br>- Additional duration: N/A<br>- +2 light level<br>- +50% chance to ignite entities<br><br><strong>Resin</strong><br>You can only use this once as a bonus to already filled arrows.<br>Stats:<br>- Base duration: N/A<br>- Additional duration: N/A<br>- +2 light level<br>- +10% more affected by gravity",
+	
+	"firearrows:tiers-title": "Fire Arrows - 02 Arrow tiers",
+	"firearrows:tiers-text": "<strong>Stone tier</strong><br>In this tier: <a href=\"handbook://item-firearrows:arrow-firearrow-crude-extinct\">Crude Fire Arrow</a>, <a href=\"handbook://item-firearrows:arrow-firearrow-flint-extinct\">Flint Fire Arrow</a><br>These require no special treatment. They're just nerfed arrows that you can light on fire as explained in the introduction. Craft them in the crafting grid and they're ready to go. <strong>However!</strong> Flint fire arrows, if they're not yet lit, can be augmented by <a href=\"handbook://firearrows:introduction\">filling</a> them with resin, which will make them provide an extra 2 light levels.<br><br><strong>Metal tier</strong><br>In this tier: <a href=\"handbook://item-firearrows:arrow-firearrow-copper-empty\">Copper Fire Arrow</a>, <a href=\"handbooksearch://bronze fire arrow (empty)\">Bronze Fire Arrow</a>, <a href=\"handbooksearch://iron fire arrow (empty)\">Iron Fire Arrow</a><br>When crafting these, you'll notice that, as per the tooltip, it says that they're \"empty\", and you won't be able to ignite them. This is because these fire arrows require <a href=\"handbook://firearrows:fuels\">fuel</a>. Fill them with a valid <a href=\"handbook://firearrows:fuels\">fuel</a> and they will become ignitable. Additionally, unlike the stone counterparts, metal fire arrows don't get destroyed when they expire, they instead become empty. They can still break on impact though.<br><br><strong>Advanced metal tier</strong><br>In this tier: <a href=\"handbook://item-firearrows:arrow-firearrow-steel-empty\">Steel fire arrow</a><br>Require fuel, just like the metal tier, and additionally require <a href=\"handbook://item-firearrows:reinforcedstick\">reinforced sticks</a> to craft. They will never break."
 }

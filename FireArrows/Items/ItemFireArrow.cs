@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
 using Vintagestory.GameContent;
@@ -14,7 +16,9 @@ public class ItemFireArrow : ItemArrow, IIgnitable
 {
     private bool isExtinct;
     private bool isLit;
+    private bool isEmpty;
     private bool changedState = false;
+    private int duration;
     public bool IsExtinct => isExtinct;
     public CollectibleObject? ExtinctVariant { get; private set; }
     private WorldInteraction[] interactions = [];
@@ -26,8 +30,9 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         {
             AssetLocation loc = CodeWithParts("extinct");
             ExtinctVariant = api.World.GetItem(loc);
-            isExtinct = Variant["state"] == "extinct";
+            isExtinct = Variant["state"] != "lit";
             isLit = Variant["state"] == "lit";
+            isEmpty = Variant["state"] == "empty";
         }
 
         if (isExtinct)
@@ -60,9 +65,96 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         }
     }
 
+    public override void OnGroundIdle(EntityItem entityItem)
+    {
+        if (isLit && entityItem.Swimming && ExtinctVariant != null)
+        {
+            api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), entityItem.Pos.X + 0.5, entityItem.Pos.InternalY + 0.75, entityItem.Pos.Z + 0.5, null, false, 16);
+
+            int q = entityItem.Itemstack.StackSize;
+            entityItem.Itemstack = new ItemStack(ExtinctVariant)
+            {
+                StackSize = q
+            };
+        }
+    }
+
+    public override byte[] GetLightHsv(IBlockAccessor blockAccessor, BlockPos pos, ItemStack stack = null)
+    {
+        var lightHsv = LightHsv.Clone();
+        if (stack != null)
+        {
+            var lightBonus = (byte)stack.Attributes.GetInt("lightLevelBonus");
+            byte result = (byte)(lightHsv[2] + lightBonus);
+            return [lightHsv[0], lightHsv[1], result];
+        }
+        return base.GetLightHsv(blockAccessor, pos, stack);
+    }
+
+    public override bool CanSmelt(IWorldAccessor world, ISlotProvider cookingSlotsProvider, ItemStack inputStack, ItemStack outputStack)
+    {
+        // Also a bespoke version of CanSmelt because of course it ALSO doesn't take into consideration
+        // attributes!
+        CombustibleProperties combustibleProperties = GetCombustibleProperties(world, inputStack, null);
+        var itemStack = combustibleProperties?.SmeltedStack?.ResolvedItemstack;
+        if (itemStack != null && inputStack.StackSize >= combustibleProperties.SmeltedRatio && combustibleProperties.MeltingPoint > 0 && (combustibleProperties.SmeltingType != EnumSmeltType.Fire || world.Config.GetString("allowOpenFireFiring").ToBool()))
+        {
+            itemStack.Attributes = inputStack.Attributes.Clone();
+            if (outputStack != null)
+            {
+                return outputStack.Collectible.GetMergableQuantity(outputStack, itemStack, EnumMergePriority.AutoMerge) >= itemStack.StackSize;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public override void DoSmelt(IWorldAccessor world, ISlotProvider cookingSlotsProvider, ItemSlot inputSlot, ItemSlot outputSlot)
+    {
+        // ... so frustrating. Smelting does not conserve itemstack attributes.
+        // Just when I thought nothing could go wrong. Here's a bespoke version of
+        // the original DoSmelt. Clones input Itemstack Attributes. Yay.
+        if (CanSmelt(world, cookingSlotsProvider, inputSlot.Itemstack, outputSlot.Itemstack))
+        {
+            CombustibleProperties combustibleProperties = inputSlot.Itemstack.Collectible.GetCombustibleProperties(world, inputSlot.Itemstack, null);
+            ItemStack itemStack = combustibleProperties.SmeltedStack.ResolvedItemstack.Clone();
+            itemStack.Attributes = inputSlot.Itemstack.Attributes.Clone();
+
+            if (outputSlot.Itemstack == null)
+            {
+                outputSlot.Itemstack = itemStack;
+                outputSlot.Itemstack.StackSize = itemStack.StackSize;
+            }
+            else
+            {
+                itemStack.StackSize = itemStack.StackSize;
+                ItemStackMergeOperation itemStackMergeOperation = new(world, EnumMouseButton.Left, 0, EnumMergePriority.ConfirmedMerge, itemStack.StackSize)
+                {
+                    SourceSlot = new DummySlot(itemStack),
+                    SinkSlot = new DummySlot(outputSlot.Itemstack)
+                };
+                outputSlot.Itemstack.Collectible.TryMergeStacks(itemStackMergeOperation);
+                outputSlot.Itemstack = itemStackMergeOperation.SinkSlot.Itemstack;
+            }
+
+            inputSlot.Itemstack.StackSize -= combustibleProperties.SmeltedRatio;
+            if (inputSlot.Itemstack.StackSize <= 0)
+            {
+                inputSlot.Itemstack = null;
+            }
+
+            outputSlot.MarkDirty();
+        }
+    }
+
+#region Held
     public override void OnHeldIdle(ItemSlot slot, EntityAgent byEntity)
     {
-        if (api.World.Side == EnumAppSide.Server && byEntity.Swimming && !IsExtinct && ExtinctVariant != null)
+        if (slot.Itemstack is not { }) return;
+
+        if (api.World.Side == EnumAppSide.Server && byEntity.Swimming && isLit && ExtinctVariant != null)
         {
             api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), byEntity.Pos.X + 0.5, byEntity.Pos.InternalY + 0.75, byEntity.Pos.Z + 0.5, null, false, 16);
 
@@ -91,35 +183,6 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         }
     }
 
-    public override void OnGroundIdle(EntityItem entityItem)
-    {
-        if (isLit && entityItem.Swimming && ExtinctVariant != null)
-        {
-            api.World.PlaySoundAt(new AssetLocation("sounds/effect/extinguish"), entityItem.Pos.X + 0.5, entityItem.Pos.InternalY + 0.75, entityItem.Pos.Z + 0.5, null, false, 16);
-
-            int q = entityItem.Itemstack.StackSize;
-            entityItem.Itemstack = new ItemStack(ExtinctVariant)
-            {
-                StackSize = q
-            };
-        }
-    }
-    
-    public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
-    {
-        base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
-
-        dsc.AppendLine();
-        if (isExtinct)
-        {
-            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-instructions"));
-        }
-        else
-        {
-            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-flavortext"));
-        }
-    }
-
     public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot)
     {   
         return
@@ -127,6 +190,78 @@ public class ItemFireArrow : ItemArrow, IIgnitable
             .. interactions,
             .. base.GetHeldInteractionHelp(inSlot),
         ];
+    }
+
+    private void DisplayDurationDesc(StringBuilder dsc, float duration)
+    {
+        if (Variant["state"] == "extinct")
+        {
+            dsc.AppendLine();
+            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-unlit-duration", duration));   
+        }
+        else if (Variant["state"] == "lit")
+        {
+            dsc.AppendLine();
+            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-duration", duration));
+        }
+    }
+
+    private void DisplayIgnitionAwareDesc(StringBuilder dsc, string baseLangCode, params object[] args)
+    {
+        if (Variant["state"] == "lit")
+        {
+            dsc.AppendLine(Lang.Get(baseLangCode, args));   
+        }
+        else
+        {
+            dsc.AppendLine(Lang.Get(baseLangCode + "-unlit", args));
+        }
+    }
+
+    public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+    {
+        base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+
+        var durationMultiplier = inSlot.Itemstack.Attributes.GetFloat("durationMultiplier", 1);
+        float duration = Attributes["firearrows"]["durationSeconds"].AsInt(-1);
+        if (duration < 0)
+        {
+            duration = inSlot.Itemstack.Attributes.GetInt("durationSeconds", 10);
+            duration *= durationMultiplier;
+        }
+        DisplayDurationDesc(dsc, duration);
+
+        var igniteChance = Attributes["igniteChanceOnImpact"].AsFloat(0);
+        if (igniteChance > 0)
+        {
+            dsc.AppendLine();
+            var bonusIgniteChance = inSlot.Itemstack.Attributes.GetFloat("bonusIgniteChance", 0);
+            if (bonusIgniteChance > 0)
+            {
+                DisplayIgnitionAwareDesc(dsc, "firearrows:item-firearrow-ignitechance-bonus", Math.Round((igniteChance + bonusIgniteChance) * 100));
+            }
+            else
+            {
+                DisplayIgnitionAwareDesc(dsc, "firearrows:item-firearrow-ignitechance", Math.Round(igniteChance * 100));
+            }
+        }
+
+        dsc.AppendLine();
+        if (isExtinct)
+        {
+            if (!isEmpty)
+            {
+                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-instructions"));
+            }
+            else
+            {
+                dsc.AppendLine(Lang.Get("firearrows:item-firearrow-empty-instructions"));
+            }
+        }
+        else
+        {
+            dsc.AppendLine(Lang.Get("firearrows:item-firearrow-flavortext"));
+        }
     }
 
     public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, bool firstEvent, ref EnumHandHandling handling)
@@ -190,6 +325,14 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         return TryIgnite(ign, world, blockSel, entitySel, byEntity, pos, slot, secondsUsed);
     }
 
+    public override bool OnHeldInteractCancel(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, EnumItemUseCancelReason cancelReason)
+    {
+        byEntity.StopAnimation("interactstatictwohanded");
+        return base.OnHeldInteractCancel(secondsUsed, slot, byEntity, blockSel, entitySel, cancelReason);
+    }
+#endregion
+
+#region Ignition
     private bool TryIgnite(IIgnitable ign, IWorldAccessor world, BlockSelection blockSel, EntitySelection entitySel, EntityAgent byEntity, BlockPos? pos, ItemSlot slot, float secondsUsed)
     {
         switch (ign.OnTryIgniteStack(byEntity, pos, slot, secondsUsed))
@@ -222,6 +365,8 @@ public class ItemFireArrow : ItemArrow, IIgnitable
                 var assetLoc = CodeWithParts("lit");
                 var item = byEntity.World.GetItem(assetLoc);
                 var stack = new ItemStack(item);
+                var attrs = slot.Itemstack.Attributes.Clone();
+                stack.Attributes = attrs;
 
                 if (slot.StackSize == 1)
                 {
@@ -244,12 +389,6 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         }
     }
 
-    public override bool OnHeldInteractCancel(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, EnumItemUseCancelReason cancelReason)
-    {
-        byEntity.StopAnimation("interactstatictwohanded");
-        return base.OnHeldInteractCancel(secondsUsed, slot, byEntity, blockSel, entitySel, cancelReason);
-    }
-
     public EnumIgniteState OnTryIgniteBlock(EntityAgent byEntity, BlockPos pos, float secondsIgniting)
     {
         return EnumIgniteState.NotIgnitable;
@@ -264,4 +403,5 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         if (!IsExtinct) return secondsIgniting > 2 ? EnumIgniteState.IgniteNow : EnumIgniteState.Ignitable;
         return EnumIgniteState.NotIgnitable;
     }
+#endregion
 }
