@@ -7,6 +7,7 @@ using Vintagestory.API.Server;
 using Vintagestory.API.Client;
 using System.Linq;
 using Vintagestory.API.Datastructures;
+using System;
 
 namespace FireArrows.Entities;
 
@@ -28,24 +29,31 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
         if (api.Side == EnumAppSide.Server)
         {
             var behaviorDespawn = GetBehavior<EntityBehaviorDespawn>();
-            if (behaviorDespawn == null)
+            if (behaviorDespawn != null)
             {
-                behaviorDespawn = new EntityBehaviorDespawn(this);
-                AddBehavior(behaviorDespawn);
-                var duration = 300;
-                if (Properties.Variant["state"] == "lit")
+                RemoveBehavior(behaviorDespawn);
+            }
+            behaviorDespawn = new EntityBehaviorDespawn(this);
+            AddBehavior(behaviorDespawn);
+            float duration = 10;
+            if (Properties.Variant["state"] == "lit")
+            {
+                var projStackAttrs = ProjectileStack.Attributes;
+                duration = projStackAttrs.GetInt("durationSeconds", -1) * projStackAttrs.GetFloat("durationMultiplier", 1);
+                if (duration < 0)
                 {
-                    duration = ProjectileStack.Attributes.GetInt("durationSeconds", -1);
-                    if (duration < 0)
+                    if (ProjectileStack.Collectible?.Attributes != null)
                     {
-                        if (ProjectileStack.Collectible?.Attributes != null)
-                            duration = ProjectileStack.ItemAttributes["firearrows"]["durationSeconds"].AsInt(300);
-                        else
-                            duration = 300;
+                        var firearrowattrs = ProjectileStack.ItemAttributes["firearrows"];
+                        duration = firearrowattrs["durationSeconds"].AsInt(10) * firearrowattrs["durationMultiplier"].AsFloat(1);
+                    }
+                    else
+                    {
+                        duration = 10;
                     }
                 }
-                behaviorDespawn.Initialize(properties, JsonObject.FromJson($"{{\"minSeconds\": {duration} }}"));
             }
+            behaviorDespawn.Initialize(properties, JsonObject.FromJson($"{{\"minSeconds\": {duration} }}"));
             var bonusIgniteChance = ProjectileStack.Attributes.GetFloat("bonusIgniteChance", 0);
             if (ProjectileStack.Collectible?.Attributes != null)
                 IgniteChanceOnImpact = ProjectileStack.ItemAttributes["igniteChanceOnImpact"].AsFloat(0);
@@ -147,13 +155,27 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
         Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
         var entityarrow = newEntity as IProjectile;
 
-        var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "empty");
+        var projstack = ProjectileStack;
+        if (projstack == null)
+        {
+            World.Logger.Warning("[FireArrows] entity {0} does not have a ProjectileStack! Unfortunately, it will be lost forever.", EntityId);
+            return;
+        }
+
+        var coll = projstack.Collectible;
+        if (coll == null)
+        {
+            World.Logger.Warning("[FireArrows] Could not find collectible object corresponding to entity {0}.", EntityId);
+            return;
+        }
+        var assetLoc = coll.CodeWithVariant("state", "empty");
+
         var item = World.GetItem(assetLoc);
         if (item == null)
         {
             return;
         }
-        var stack = new ItemStack(item, ProjectileStack.StackSize);
+        var stack = new ItemStack(item, projstack.StackSize);
 
         entityarrow.FiredBy = FiredBy;
         entityarrow.Damage = Damage;
@@ -186,14 +208,28 @@ public class EntityFireArrow : EntityBreakOnImpactWithBlocksArrow
         Entity newEntity = World.Api.ClassRegistry.CreateEntity(type);
         var entityarrow = newEntity as IProjectile;
 
-        var assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "empty");
+        var projstack = ProjectileStack;
+        if (projstack == null)
+        {
+            World.Logger.Warning("[FireArrows] entity {0} does not have a ProjectileStack! Unfortunately, it will be lost forever.", EntityId);
+            return;
+        }
+
+        var coll = projstack.Collectible;
+        if (coll == null)
+        {
+            World.Logger.Warning("[FireArrows] Could not find collectible object corresponding to entity {0}.", EntityId);
+            return;
+        }
+
+        var assetLoc = coll.CodeWithVariant("state", "empty");
         var item = World.GetItem(assetLoc);
         if (item == null)
         {
-            assetLoc = ProjectileStack.Collectible.CodeWithVariant("state", "extinct");
+            assetLoc = coll.CodeWithVariant("state", "extinct");
             item = World.GetItem(assetLoc);
         }
-        var stack = new ItemStack(item, ProjectileStack.StackSize);
+        var stack = new ItemStack(item, projstack.StackSize);
 
         entityarrow.FiredBy = FiredBy;
         entityarrow.Damage = Damage;

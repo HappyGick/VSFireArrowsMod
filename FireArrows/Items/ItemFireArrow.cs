@@ -226,7 +226,7 @@ public class ItemFireArrow : ItemArrow, IIgnitable
         float duration = Attributes["firearrows"]["durationSeconds"].AsInt(-1);
         if (duration < 0)
         {
-            duration = inSlot.Itemstack.Attributes.GetInt("durationSeconds", 300);
+            duration = inSlot.Itemstack.Attributes.GetInt("durationSeconds", 10);
             duration *= durationMultiplier;
         }
         DisplayDurationDesc(dsc, duration);
