@@ -40,8 +40,10 @@ public class RenderItemParticlesPatch
             if (currentMatrix == null) return;
 
             ItemStack stack = entityitem.Itemstack;
+            if (stack is not { }) return;
+            if (stack.Collectible is not { } coll) return;
             // my workaround for this bug: https://github.com/anegostudios/VintageStory-Issues/issues/8736
-            if (stack.Collectible.Attributes is not { } attrs) return;
+            if (coll.Attributes is not { } attrs) return;
             if (attrs["particleProperties"] is not { } obj) return;
             AdvancedParticleProperties[] ParticleProperties = [.. (from p in obj.AsArray<AdvancedParticleProperties>([]) where p != null select p)];
 
